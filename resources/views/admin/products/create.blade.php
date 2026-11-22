@@ -77,25 +77,66 @@
         }
 
         button {
-            padding: 12px 20px;
+            padding: 5px 12px;
             border: 0;
-            border-radius: 7px;
-            background: #285943;
-            color: white;
+            border-radius: 40px;
+            background:red;
+            color: black;
             font: inherit;
             cursor: pointer;
         }
 
         small {
             color: #596653;
+            
+        }
+        .back-button {
+            display: inline-block;
+            padding: 5px 15px;
+            border: 1px solid #365f7d;
+            border-radius: 30px;
+            background: #ffffff;
+            color: #365f7d;
+            font: inherit;
+            text-decoration: none;
+            text-align: center;
+        }
+        .back-button:hover {
+            background: #e8f0f7;
+            color: #294b65;
+        }
+
+        .back-button:focus-visible {
+            outline: 3px solid #365f7d;
+            outline-offset: 3px;
+        }
+        .cancel-button {
+            display: inline-block;
+            padding: 5px 12px;
+            border: 0;
+            border-radius: 40px;
+            background: #FBCEB1;
+            color: #000000;
+            font: inherit;
+            text-decoration: none;
+            text-align: center;
+        }
+        .cancel-button:hover {
+            background: #f5b990;
+            color: #000000;
+        }
+
+        .cancel-button:focus-visible {
+            outline: 3px solid #365f7d;
+            outline-offset: 3px;
         }
     </style>
 </head>
 
 <body>
     <main class="container">
-        <a href="{{ route('admin.products.index') }}">
-            Back to Manage Products
+        <a href="{{ route('admin.products.index') }}" class="back-button">
+            Back
         </a>
 
         <h1>Add Product</h1>
@@ -238,7 +279,7 @@
             <div class="actions">
                 <button type="submit">Save Product</button>
 
-                <a href="{{ route('admin.products.index') }}">Cancel</a>
+                <a href="{{ route('admin.products.index') }}" class="cancel-button">Cancel </a>
             </div>
         </form>
     </main>

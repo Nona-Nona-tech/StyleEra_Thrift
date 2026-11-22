@@ -10,6 +10,8 @@ use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProductQuestionController;
 use App\Http\Controllers\Admin\ProductQuestionController as AdminProductQuestionController;
+use App\Http\Controllers\Staff\StaffQuestionController;
+
 
 $categories = DB::table('categories')
     ->orderBy('id')
@@ -182,9 +184,32 @@ Route::middleware(['auth', 'can:access-admin'])
         Route::put('/questions/{id}', [AdminProductQuestionController::class, 'update'])
           ->whereNumber('id')
           ->name('questions.update');
-        
-       
 
+        Route::get('/users/create', [AdminUserController::class, 'create'])
+          ->name('users.create');
+
+        Route::post('/users', [AdminUserController::class, 'store'])
+          ->name('users.store');
+
+        
+    });
+        
+Route::middleware(['auth', 'can:access-staff'])
+    ->prefix('staff')
+    ->name('staff.')
+    ->group(function () {
+        Route::view('/dashboard', 'staff.dashboard')
+            ->name('dashboard');
+
+        Route::get(
+            '/questions',
+            [StaffQuestionController::class, 'index']
+        )->name('questions.index');
+
+        Route::put(
+            '/questions/{id}',
+            [StaffQuestionController::class, 'update']
+        )->name('questions.update');
     });
 
 Route::middleware('auth')->group(function () {

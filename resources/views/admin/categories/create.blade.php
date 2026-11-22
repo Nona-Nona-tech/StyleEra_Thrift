@@ -73,22 +73,61 @@
         }
 
         button {
-            padding: 12px 20px;
+            padding: 10px 12px;
             border: 0;
-            border-radius: 7px;
-            background: #285943;
+            border-radius: 30px;
+            background:red ;
             color: white;
             font: inherit;
             cursor: pointer;
         }
+        button:hover{
+            background: #f5b990;
+        }
+        .back-button {
+            display: inline-block;
+            padding: 5px 18px;
+            border: 1px solid #365f7d;
+            border-radius: 40px;
+            background: #ffffff;
+            color: #365f7d;
+            font: inherit;
+            text-align: center;
+            text-decoration: none;
+        }
+        .back-button:hover {
+            background: #e8f0f7;
+            color: #294b65;
+        }
+        .cancel-button {
+            display: inline-block;
+            padding: 5px 18px;
+            border: 0;
+            border-radius: 40px;
+            background: #FBCEB1;
+            color: #000000;
+            font: inherit;
+            text-align: center;
+            text-decoration: none;
+        }
+        .cancel-button:hover {
+            background: #f5b990;
+            color: #000000;
+        }
+        button:focus-visible,
+        .back-button:focus-visible,
+        .cancel-button:focus-visible,
+        input:focus-visible {
+            outline: 3px solid #365f7d;
+            outline-offset: 3px;
+        }
+        
     </style>
 </head>
 
 <body>
     <main class="container">
-        <a href="{{ route('admin.categories.index') }}">
-            Back to Manage Categories
-        </a>
+        <a href="{{ route('admin.categories.index')}}" class="back-button">Back</a>
 
         <h1>Add Category</h1>
 
@@ -130,7 +169,7 @@
             <div class="actions">
                 <button type="submit">Save Category</button>
 
-                <a href="{{ route('admin.categories.index') }}">
+                <a href="{{ route('admin.categories.index') }}" class="cancel-button">
                     Cancel
                 </a>
             </div>

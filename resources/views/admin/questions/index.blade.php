@@ -63,17 +63,6 @@
             resize: vertical;
         }
 
-        button {
-            margin-top: 12px;
-            padding: 10px 16px;
-            border: 0;
-            border-radius: 7px;
-            background: #285943;
-            color: white;
-            font: inherit;
-            cursor: pointer;
-        }
-
         .success {
             padding: 12px;
             background: #e4edde;
@@ -94,11 +83,49 @@
             gap: 16px;
             margin-top: 24px;
         }
+
+    button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 14px;
+    padding: 11px 22px;
+    border: 0;
+    border-radius: 30px;
+    background: #0096FF;
+    color: #ffffff;
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+ .back-button {
+            display: inline-block;
+            padding: 5px 15px;
+            border: 1px solid #365f7d;
+            border-radius: 30px;
+            background: #ffffff;
+            color: #365f7d;
+            font: inherit;
+            text-decoration: none;
+            text-align: center;
+        }
+        .back-button:hover {
+            background: #e8f0f7;
+            color: #294b65;
+        }
+
+        .back-button:focus-visible {
+            outline: 3px solid #365f7d;
+            outline-offset: 3px;
+}
+</style>
     </style>
 </head>
 <body>
 <div class="container">
-    <a href="{{ route('admin.dashboard') }}">Back to Dashboard</a>
+    <a href="{{ route('admin.dashboard') }}" class="back-button"> Back</a>
 
     <h1>Customer Questions</h1>
 

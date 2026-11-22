@@ -70,22 +70,35 @@
             margin-top: 24px;
         }
 
-        button {
-            padding: 12px 20px;
-            border: 0;
-            border-radius: 7px;
-            background: #285943;
-            color: white;
-            font: inherit;
-            cursor: pointer;
-        }
+        .back-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 0 0 16px;
+        padding: 9px 18px;
+        border: 1px solid var(--dark);
+        border-radius: 40px;
+        background: #ffffff;
+        color: var(--dark);
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .back-button:hover {
+        border-color: var(--button-hover);
+        background: #e8f0f7;
+        color: var(--button-hover);
+        text-decoration: none;
+    }
     </style>
 </head>
 
 <body>
     <main class="container">
-        <a href="{{ route('admin.categories.index') }}">
-            Back to Manage Categories
+        <a href="{{ route('admin.categories.index') }}" class="back-button">
+            Back 
         </a>
 
         <h1>Edit Category</h1>

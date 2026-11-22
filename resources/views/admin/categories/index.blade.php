@@ -7,161 +7,307 @@
     <title>Manage Categories | StyleEra Thrift</title>
 
     <style>
+    * {
+        box-sizing: border-box;
+    }
+
+    :root {
+        --page: #f6f7f3;
+        --blue: #4A7FA7;
+        --blue-soft: #e8f0f7;
+        --blue-dark: #365f7d;
+        --blue-hover: #294b65;
+        --text: #24352b;
+        --muted: #526577;
+        --line: #dce4eb;
+        --white: #ffffff;
+        --danger: #b42318;
+        --danger-soft: #fef3f2;
+    }
+
+    body {
+        margin: 0;
+        padding: 24px;
+        font-family: Arial, sans-serif;
+        background: var(--page);
+        color: var(--text);
+        line-height: 1.6;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: 20px auto;
+    }
+
+    a {
+        color: var(--blue-dark);
+        text-underline-offset: 4px;
+    }
+
+    a:hover {
+        color: var(--blue-hover);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+        outline: 3px solid var(--blue-dark);
+        outline-offset: 3px;
+    }
+
+    .container > a {
+        display: inline-block;
+        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .container > a::before {
+        content: "\2190";
+        margin-right: 8px;
+    }
+
+    .container > a:hover {
+        text-decoration: underline;
+    }
+
+    h1 {
+        margin: 12px 0 18px;
+        padding-bottom: 14px;
+        border-bottom: 3px solid var(--blue);
+        color: var(--blue-dark);
+        font-size: clamp(26px, 4vw, 32px);
+        line-height: 1.3;
+    }
+    .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 18px;
+        border: 1px solid var(--blue-dark);
+        border-radius: 10px;
+        background: var(--blue-dark);
+        color: var(--white);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(54, 95, 125, 0.12);
+        transition:
+            background 0.15s ease,
+            border-color 0.15s ease;
+    }
+
+    .button:hover {
+        background: var(--blue-hover);
+        border-color: var(--blue-hover);
+        color: var(--white);
+    }
+    .success {
+        padding: 14px 16px;
+        border: 1px solid #c8d9e7;
+        border-left: 4px solid var(--blue);
+        border-radius: 10px;
+        background: var(--blue-soft);
+        color: var(--blue-dark);
+        overflow-wrap: anywhere;
+    }
+    .error {
+        padding: 14px 16px;
+        border: 1px solid #fecdca;
+        border-left: 4px solid var(--danger);
+        border-radius: 10px;
+        background: var(--danger-soft);
+        color: #8a261d;
+        overflow-wrap: anywhere;
+    }
+    .table-wrapper {
+        margin-top: 24px;
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--white);
+        box-shadow: 0 5px 18px rgba(54, 95, 125, 0.06);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--white);
+    }
+
+    th,
+    td {
+        padding: 16px 14px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: middle;
+    }
+
+    th {
+        background: var(--blue);
+        color: var(--white);
+        font-size: 14px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    td {
+        font-size: 14px;
+    }
+
+    tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    tbody tr:hover {
+        background: #f5f8fb;
+    }
+    tbody td:nth-child(2) {
+        color: var(--blue-dark);
+        font-weight: 600;
+    }
+    tbody td:nth-child(3) {
+        color: var(--muted);
+        overflow-wrap: anywhere;
+    }
+    td[colspan] {
+        padding: 32px 16px;
+        color: var(--muted);
+        text-align: center;
+    }
+    .actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: nowrap;
+    }
+
+    .actions form {
+        margin: 0;
+    }
+
+    .act {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 38px;
+        padding: 8px 14px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        font: inherit;
+        font-size: 14px;
+        line-height: 1.2;
+        white-space: nowrap;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+            background 0.15s ease,
+            color 0.15s ease,
+            border-color 0.15s ease;
+    }
+
+    .act svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+    }
+    .act-view {
+        background: var(--blue-dark);
+        color: var(--white);
+        border-color: var(--blue-dark);
+    }
+
+    .act-view:hover {
+        background: var(--blue-hover);
+        color: var(--white);
+        border-color: var(--blue-hover);
+    }
+    .act-edit {
+        background: var(--white);
+        color: var(--blue-dark);
+        border-color: var(--blue-dark);
+    }
+
+    .act-edit:hover {
+        background: var(--blue-soft);
+        color: var(--blue-hover);
+        border-color: var(--blue-hover);
+    }
+    .act-delete {
+        background: var(--danger-soft);
+        color: var(--danger);
+        border-color: #fecdca;
+    }
+    .act-delete:hover {
+        background: var(--danger);
+        color: var(--white);
+        border-color: var(--danger);
+    }
+    @media (max-width: 700px) {
         body {
-            margin: 0;
-            padding: 24px;
-            font-family: Arial, sans-serif;
-            background: #f6f7f3;
-            color: #24352b;
-            line-height: 1.6;
+            padding: 18px 12px;
         }
 
         .container {
-            max-width: 1000px;
-            margin: 20px auto;
-        }
-
-        a {
-            color: #285943;
-        }
-
-        .button {
-            display: inline-block;
-            padding: 10px 16px;
-            border-radius: 7px;
-            background: #285943;
-            color: white;
-            text-decoration: none;
-        }
-
-        .success {
-            padding: 14px;
-            background: #e4edde;
-            border-radius: 8px;
-        }
-
-        .table-wrapper {
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background: white;
+            margin: 10px auto;
         }
 
         th,
         td {
-            padding: 14px;
-            border-bottom: 1px solid #dfe5da;
-            text-align: left;
+            padding: 12px 10px;
         }
 
-        th {
-            background: #e4edde;
-        }
-
-        .error {
-          padding: 14px;
-          background: #fff0ee;
-          border: 1px solid #d9a49c;
-          border-radius: 8px;
-          color: #8a261d;
-        }
-
-        /* ---------- Action buttons ---------- */
-        .actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: nowrap;
-        }
-
-        .actions form {
-            margin: 0;
+        .act span {
+            display: none;
         }
 
         .act {
+            min-width: 38px;
+            padding: 9px 10px;
+        }
+    }
+    .navigation {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+    .navigation a {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            height: 36px;
-            padding: 0 14px;
-            border: 1px solid transparent;
-            border-radius: 8px;
-            font: inherit;
+            padding: 8px 14px;
+            border: 1px solid #dce4eb;
+            border-radius: 9px;
+            background: #ffffff;
+            color: #365f7d;
             font-size: 14px;
-            line-height: 1;
-            white-space: nowrap;
+            font-weight: 600;
             text-decoration: none;
-            cursor: pointer;
-            transition: background 0.15s, color 0.15s, border-color 0.15s;
         }
 
-        .act svg {
-            width: 16px;
-            height: 16px;
-            flex-shrink: 0;
+    .navigation a:hover {
+            background: #e8f0f7;
+            color: #294b65;
+            border-color: #9bb8cf;
         }
 
-        .act:focus-visible {
-            outline: 3px solid #bb792b;
-            outline-offset: 2px;
+    .navigation a:focus-visible {
+            outline: 3px solid #365f7d;
+            outline-offset: 3px;
         }
-
-        /* View Category: solid green */
-        .act-view {
-            background: #285943;
-            color: #fff;
-        }
-
-        .act-view:hover {
-            background: #193d2d;
-        }
-
-        /* Edit: green outline */
-        .act-edit {
-            background: #fff;
-            color: #285943;
-            border-color: #285943;
-        }
-
-        .act-edit:hover {
-            background: #e4edde;
-        }
-
-        /* Delete: soft red, solid red on hover */
-        .act-delete {
-            background: #fef3f2;
-            color: #b42318;
-            border-color: #fecdca;
-        }
-
-        .act-delete:hover {
-            background: #b42318;
-            color: #fff;
-            border-color: #b42318;
-        }
-
-        /* Small screens: show icons only */
-        @media (max-width: 700px) {
-            .act span {
-                display: none;
-            }
-
-            .act {
-                padding: 0 11px;
-            }
-        }
-    </style>
+</style>
 </head>
 
 <body>
     <main class="container">
-        <a href="{{ route('admin.dashboard') }}">
-            Back to Dashboard
-        </a>
-
+        <nav class="navigation" aria-label="Admin navigation">
+            <a href="{{ route('admin.dashboard') }}">Admin Dashboard</a>
+            <a href="{{ route("home") }}">View Store</a>
+        </nav>
         <h1>Manage Categories</h1>
 
         <p>

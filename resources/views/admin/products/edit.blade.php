@@ -96,6 +96,28 @@
             font: inherit;
             cursor: pointer;
         }
+        .back-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 0 0 16px;
+        padding: 9px 18px;
+        border: 1px solid var(--dark);
+        border-radius: 40px;
+        background: #ffffff;
+        color: var(--dark);
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .back-button:hover {
+        border-color: var(--button-hover);
+        background: #e8f0f7;
+        color: var(--button-hover);
+        text-decoration: none;
+    }
 
         small {
             color: #596653;
@@ -105,8 +127,8 @@
 
 <body>
     <main class="container">
-        <a href="{{ route('admin.products.index') }}">
-            Back to Manage Products
+        <a href="{{ route('admin.products.index') }}" class="back-button">
+            Back 
         </a>
 
         <h1>Edit Product</h1>

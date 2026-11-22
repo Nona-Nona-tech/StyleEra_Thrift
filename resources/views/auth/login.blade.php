@@ -4,170 +4,271 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Login | StyleEra Thrift</title>
-
     <style>
-        * { box-sizing: border-box; }
+    * {
+        box-sizing: border-box;
+    }
 
-        :root {
-            --page: #dffbd6;
-            --pattern: #7fdc93;
-            --card: #ccf7c4;
-            --field: #f1fff0;
-            --dark: #1e6a14;
-            --brand: #14420d;
-            --text: #2f7a25;
-            --icon: #7fb77a;
-            --danger: #a32620;
-        }
+    :root {
+        --page: #f6f7f3;
+        --pattern: #4A7FA7;
+        --card: #ffffff;
+        --field: #f2f6fa;
+        --dark: #365f7d;
+        --brand: #285943;
+        --text: #405466;
+        --icon: #4A7FA7;
+        --danger: #a32620;
+        --button-hover: #294b65;
+        --field-border: #b8c8d5;
+    }
 
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px 16px;
-            background: var(--page);
-            font-family: Arial, sans-serif;
-            color: var(--dark);
-            line-height: 1.5;
-        }
+    body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px;
+        background: var(--page);
+        font-family: Arial, sans-serif;
+        color: var(--dark);
+        line-height: 1.5;
+    }
 
-        a:focus-visible, button:focus-visible, input:focus-visible {
-            outline: 3px solid var(--dark);
-            outline-offset: 2px;
-        }
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+        outline: 3px solid var(--dark);
+        outline-offset: 3px;
+    }
 
-        .page { width: min(420px, 100%); }
+    .page {
+        width: min(420px, 100%);
+    }
+    .back-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 0 0 16px;
+        padding: 9px 18px;
+        border: 1px solid var(--dark);
+        border-radius: 40px;
+        background: #ffffff;
+        color: var(--dark);
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+    }
 
-        .back {
-            display: inline-block;
-            margin: 0 0 12px 6px;
-            font-size: 14px;
-            color: var(--brand);
-            text-decoration: none;
-        }
+    .back-button:hover {
+        border-color: var(--button-hover);
+        background: #e8f0f7;
+        color: var(--button-hover);
+        text-decoration: none;
+    }
+    .screen {
+        padding: 36px 20px 22px;
+        border-radius: 36px;
+        background-color: var(--pattern);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='white' stroke-opacity='0.45' stroke-width='1.5'%3E%3Cpath d='M14 58C14 30 42 18 64 18C64 46 44 72 14 58Z'/%3E%3Cpath d='M14 58L54 26'/%3E%3Ccircle cx='92' cy='34' r='12'/%3E%3Cpath d='M92 22C92 16 96 12 100 12'/%3E%3Cpath d='M70 96C70 78 88 70 104 72C104 90 90 106 70 96Z'/%3E%3Cpath d='M70 96L96 76'/%3E%3Ccircle cx='28' cy='100' r='7'/%3E%3C/svg%3E");
+        box-shadow: 0 12px 30px rgba(54, 95, 125, 0.18);
+    }
 
-        .back:hover { text-decoration: underline; }
+    .card {
+        padding: 32px 24px 24px;
+        border-radius: 26px;
+        background: var(--card);
+        box-shadow: 0 10px 24px rgba(54, 95, 125, 0.16);
+    }
 
-        /* Green leafy background */
+    h1 {
+        margin: 0;
+        text-align: center;
+        font-size: 28px;
+    }
+
+    .sub {
+        margin: 4px 0 10px;
+        text-align: center;
+        color: var(--text);
+    }
+    label {
+        display: block;
+        margin: 16px 0 6px 6px;
+        font-size: 14px;
+        color: var(--text);
+    }
+    .input {
+        position: relative;
+    }
+
+    .input input {
+        width: 100%;
+        min-width: 0;
+        padding: 14px 46px;
+        border: 1px solid var(--field-border);
+        border-radius: 14px;
+        background: var(--field);
+        font: inherit;
+        font-size: 15px;
+        color: var(--dark);
+    }
+
+    .input input::placeholder {
+        color: #65798b;
+        opacity: 1;
+    }
+
+    .input input.invalid {
+        border-color: var(--danger);
+        box-shadow: 0 0 0 1px var(--danger);
+    }
+    .icon {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        width: 20px;
+        height: 20px;
+        transform: translateY(-50%);
+        color: var(--icon);
+        pointer-events: none;
+    }
+
+    /* Password visibility button */
+    .eye {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px;
+        border: 0;
+        border-radius: 6px;
+        background: none;
+        color: var(--icon);
+        cursor: pointer;
+    }
+
+    .eye:hover {
+        background: #e3edf4;
+    }
+
+    .eye svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .eye .off {
+        display: none;
+    }
+
+    .eye.on .off {
+        display: block;
+    }
+
+    .eye.on .open {
+        display: none;
+    }
+    .error {
+        margin: 6px 0 0 6px;
+        font-size: 13px;
+        color: var(--danger);
+    }
+    .check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 14px 0 0;
+        font-size: 13px;
+        cursor: pointer;
+    }
+
+    .check input {
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        accent-color: var(--dark);
+    }
+    .btn {
+        width: 100%;
+        margin-top: 22px;
+        padding: 14px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--dark);
+        color: #ffffff;
+        font: inherit;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .btn:hover {
+        background: var(--button-hover);
+    }
+    .switch {
+        margin: 18px 0 0;
+        text-align: center;
+        font-size: 13px;
+        color: var(--text);
+    }
+
+    .switch a {
+        color: var(--dark);
+        font-weight: 700;
+        text-underline-offset: 3px;
+    }
+
+    .brand {
+        margin: 22px 0 0;
+        text-align: center;
+        font-family: Georgia, serif;
+        font-size: 26px;
+        font-style: italic;
+        font-weight: 700;
+        color: #ffffff;
+    }
+
+    .brand a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .brand a:focus-visible {
+        outline-color: #ffffff;
+    }
+
+    @media (max-width: 380px) {
         .screen {
-            padding: 36px 20px 22px;
-            border-radius: 36px;
-            background-color: var(--pattern);
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='white' stroke-opacity='0.45' stroke-width='1.5'%3E%3Cpath d='M14 58C14 30 42 18 64 18C64 46 44 72 14 58Z'/%3E%3Cpath d='M14 58L54 26'/%3E%3Ccircle cx='92' cy='34' r='12'/%3E%3Cpath d='M92 22C92 16 96 12 100 12'/%3E%3Cpath d='M70 96C70 78 88 70 104 72C104 90 90 106 70 96Z'/%3E%3Cpath d='M70 96L96 76'/%3E%3Ccircle cx='28' cy='100' r='7'/%3E%3C/svg%3E");
-            box-shadow: 0 12px 30px rgba(30, 106, 20, 0.18);
+            padding: 24px 14px 20px;
+            border-radius: 26px;
         }
 
         .card {
-            padding: 32px 24px 24px;
-            border-radius: 26px;
-            background: var(--card);
-            box-shadow: 0 10px 24px rgba(30, 106, 20, 0.2);
+            padding: 26px 18px 22px;
+            border-radius: 20px;
         }
 
-        h1 { margin: 0; text-align: center; font-size: 28px; }
-        .sub { margin: 4px 0 10px; text-align: center; color: var(--text); }
-
-        label {
-            display: block;
-            margin: 16px 0 6px 6px;
-            font-size: 14px;
-            color: var(--text);
+        h1 {
+            font-size: 26px;
         }
-
-        .input { position: relative; }
-
-        .input input {
-            width: 100%;
-            padding: 14px 46px;
-            border: 0;
-            border-radius: 14px;
-            background: var(--field);
-            font: inherit;
-            font-size: 15px;
-            color: var(--dark);
-        }
-
-        .input input::placeholder { color: #9ccb97; }
-        .input input.invalid { box-shadow: 0 0 0 2px var(--danger); }
-
-        .icon {
-            position: absolute;
-            left: 16px;
-            top: 50%;
-            width: 20px;
-            height: 20px;
-            transform: translateY(-50%);
-            color: var(--icon);
-            pointer-events: none;
-        }
-
-        .eye {
-            position: absolute;
-            right: 10px;
-            top: 50%;
-            transform: translateY(-50%);
-            display: flex;
-            padding: 6px;
-            border: 0;
-            background: none;
-            color: var(--icon);
-            cursor: pointer;
-        }
-
-        .eye svg { width: 20px; height: 20px; }
-        .eye .off { display: none; }
-        .eye.on .off { display: block; }
-        .eye.on .open { display: none; }
-
-        .error { margin: 6px 0 0 6px; font-size: 13px; color: var(--danger); }
-
-        .check {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin: 14px 0 0;
-            font-size: 13px;
-            cursor: pointer;
-        }
-
-        .check input { width: 16px; height: 16px; accent-color: var(--dark); }
-
-        .btn {
-            width: 100%;
-            margin-top: 22px;
-            padding: 14px;
-            border: 0;
-            border-radius: 999px;
-            background: var(--dark);
-            color: white;
-            font: inherit;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        .btn:hover { background: var(--brand); }
-
-        .switch { margin: 18px 0 0; text-align: center; font-size: 13px; color: var(--text); }
-        .switch a { color: var(--dark); font-weight: 700; }
 
         .brand {
-            margin: 22px 0 0;
-            text-align: center;
-            font-family: Georgia, serif;
-            font-size: 26px;
-            font-style: italic;
-            font-weight: 700;
-            color: var(--brand);
+            font-size: 24px;
         }
-    </style>
+    }
+</style>
 </head>
 
 <body>
-    <div class="page">
-        <a class="back" href="{{ route('home') }}">&larr; Back to Home</a>
+    <main class="page">
+        <a href="{{ route('home') }}" class="back-button">
+        Back 
+        </a>
 
         <div class="screen">
             <div class="card">
@@ -178,11 +279,22 @@
                     @csrf
 
                     <label for="email">Email</label>
+
                     <div class="input">
-                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <svg
+                            class="icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
                             <rect x="3" y="5" width="18" height="14" rx="2"/>
                             <path d="M3 7l9 6 9-6"/>
                         </svg>
+
                         <input
                             id="email"
                             type="email"
@@ -191,71 +303,142 @@
                             placeholder="example@gmail.com"
                             autocomplete="email"
                             class="{{ $errors->has('email') ? 'invalid' : '' }}"
+                            @if ($errors->has('email'))
+                                aria-invalid="true"
+                                aria-describedby="email-error"
+                            @endif
                             required
                         >
                     </div>
+
                     @error('email')
-                        <p class="error" role="alert">{{ $message }}</p>
+                        <p class="error" id="email-error" role="alert">
+                            {{ $message }}
+                        </p>
                     @enderror
 
                     <label for="password">Password</label>
+
                     <div class="input">
-                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <svg
+                            class="icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
                             <rect x="5" y="11" width="14" height="10" rx="2"/>
-                            <path d="M8 11V8a4 4 0 018 0v3"/>
+                            <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
                         </svg>
+
                         <input
                             id="password"
                             type="password"
                             name="password"
-                            placeholder="••••••••••"
+                            placeholder="Enter your password"
                             autocomplete="current-password"
                             class="{{ $errors->has('password') ? 'invalid' : '' }}"
+                            @if ($errors->has('password'))
+                                aria-invalid="true"
+                                aria-describedby="password-error"
+                            @endif
                             required
                         >
-                        <button type="button" class="eye" id="togglePassword" aria-label="Show password">
-                            <svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                        <button
+                            type="button"
+                            class="eye"
+                            id="togglePassword"
+                            aria-label="Show password"
+                            aria-controls="password"
+                            aria-pressed="false"
+                        >
+                            <svg
+                                class="open"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
                                 <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>
                                 <circle cx="12" cy="12" r="3"/>
                             </svg>
-                            <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                            <svg
+                                class="off"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
                                 <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>
                                 <circle cx="12" cy="12" r="3"/>
                                 <path d="M3 3l18 18"/>
                             </svg>
                         </button>
                     </div>
+
                     @error('password')
-                        <p class="error" role="alert">{{ $message }}</p>
+                        <p class="error" id="password-error" role="alert">
+                            {{ $message }}
+                        </p>
                     @enderror
 
                     <label class="check">
-                        <input type="checkbox" name="remember" value="1"> Remember me
+                        <input
+                            type="checkbox"
+                            name="remember"
+                            value="1"
+                            @checked(old('remember'))
+                        >
+                        Remember me
                     </label>
 
-                    <button type="submit" class="btn">Log in</button>
+                    <button type="submit" class="btn">
+                        Log in
+                    </button>
                 </form>
 
                 <p class="switch">
                     Don't have an account?
-                    <a href="{{ route('register') }}">Register</a> here!
+                    <a href="{{ route('register') }}">Register here</a>
                 </p>
             </div>
 
-            <p class="brand">StyleEra Thrift</p>
+            <p class="brand">
+                <a href="{{ route('home') }}">
+                    StyleEra Thrift
+                </a>
+            </p>
         </div>
-    </div>
+    </main>
 
     <script>
-        // Show / hide password
         var btn = document.getElementById('togglePassword');
         var input = document.getElementById('password');
 
         btn.addEventListener('click', function () {
             var show = input.type === 'password';
+
             input.type = show ? 'text' : 'password';
+
             btn.classList.toggle('on', show);
-            btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+
+            btn.setAttribute(
+                'aria-label',
+                show ? 'Hide password' : 'Show password'
+            );
+
+            btn.setAttribute('aria-pressed', String(show));
         });
     </script>
 </body>

@@ -76,11 +76,8 @@
             Back to Dashboard
         </a>
 
-        <h1>Registered Customers</h1>
-
-        <p>
-            Total customers: {{ $users->total() }}
-        </p>
+        <a href="{{ route('admin.users.create') }}">Create Employee</a>
+        
 
         <p>
             This page lists customer accounts only.
