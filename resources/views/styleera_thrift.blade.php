@@ -484,6 +484,16 @@
         resize: vertical;
     }
 
+    .question-form input,
+    .question-form selectt{
+        display: block;
+        width: 100%;
+        margin: 12px 0;
+        border: 1px solid #9aa793;
+        border-radius: 10px ;
+        font: inherit;
+    }
+
     .question-form button {
         border: 0;
         font: inherit;
@@ -541,9 +551,6 @@
     .product-questions > p a {
         text-decoration: underline;
     }
-
-    /* Store header */
-
     .site-header {
         background: #fff;
         border-bottom: 1px solid #dce3da;
@@ -564,7 +571,7 @@
         letter-spacing: -0.5px;
     }
 
-    /* Search bar */
+  
 
     .shop-search {
         display: flex;
@@ -832,9 +839,6 @@
         outline: 3px solid #bb792b;
         outline-offset: 2px;
     }
-
-    /* Guest account links */
-
     .guest-account-links {
         display: flex;
         align-items: center;
@@ -891,9 +895,6 @@
         border-bottom-color: #285943;
         color: #285943;
     }
-
-    /* Tablet layout */
-
     @media (max-width: 900px) {
         .grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -941,9 +942,6 @@
             padding: 28px 22px;
         }
     }
-
-    /* Mobile layout */
-
     @media (max-width: 600px) {
         .detail {
             grid-template-columns: 1fr;
@@ -1020,108 +1018,128 @@
     }
 </style>
 </head>
-
-<body>
+    <body>
     @php($isHome = !isset($product) && !isset($selectedCategory) && empty($search ?? ''))
 
     <header class="site-header">
         <div class="container">
             <div class="shop-header-top">
-            <a href="{{ route('home') }}" class="logo">StyleEra Thrift</a>
+                <a href="{{ route('home') }}" class="logo">StyleEra Thrift</a>
 
-            <form action="{{ route('home') }}" method="GET" class="shop-search" role="search">
+                <form action="{{ route('home') }}" method="GET" class="shop-search" role="search">
+                    <input
+                        id="shop-search-input"
+                        type="search"
+                        name="q"
+                        value="{{ $search ?? '' }}"
+                        placeholder="Search clothing..."
+                        aria-label="Search clothing"
+                    >
 
-            <input id="shop-search-input" type="search" name="q" value="{{ $ssearch ?? ''}}" placeholder="Search clothing..." aria-label="Search clothing">
-            
-            <button type="submit" aria-label="Search">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"
-                      stroke-linejoin="round" aria-hidden="true">
-                      <circle cx="10.5" cy="10.5" r="6.5"></circle>
-                      <line x1="15.5" y1="15.5" x2="20" y2="20"></line>
-                </svg>
-            </button>
-            
-        </form>
+                    <button type="submit" aria-label="Search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                            <line x1="15.5" y1="15.5" x2="20" y2="20"></line>
+                        </svg>
+                    </button>
+                </form>
 
-        <div class="shop-account">
-            @auth
-            <details class="account-dropdown">
-                <summary class="account-trigger">
-                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-                    <circle cx="12" cy="8" r="4" ></circle>
-                    <path d="M4 21v-2a8 8 0 0 1 16 0v2"></path>
-                </svg>
+                <div class="shop-account">
+                    @auth
+                        <details class="account-dropdown">
+                            <summary class="account-trigger">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                                    <circle cx="12" cy="8" r="4"></circle>
+                                    <path d="M4 21v-2a8 8 0 0 1 16 0v2"></path>
+                                </svg>
 
-                <span>
-                    @can ('access-admin') 
-                    Admin Account
+                                <span>
+                                    @can('access-admin')
+                                        Admin Account
+                                    @else
+                                        My Account
+                                    @endcan
+                                </span>
+
+                                <span class="account-chevron" aria-hidden="true"></span>
+                            </summary>
+
+                            <div class="account-pannel">
+                                <div class="account-pannel-heading">
+                                    <span>Signed in as</span>
+                                    <strong>{{ auth()->user()->name }}</strong>
+                                </div>
+
+                                @can('access-staff')
+                                    <a href="{{ route('staff.dashboard') }}">
+                                        Staff Dashboard
+                                    </a>
+                                @endcan
+
+                                @can('access-admin')
+                                    <a href="{{ route('admin.dashboard') }}">
+                                        Admin Dashboard
+                                    </a>
+                                @endcan
+
+                                <a href="{{ route('profile.edit') }}">
+                                    My Profile
+                                </a>
+
+                                @if(auth()->user()->role ==='customer')
+                                    <a href="{{ route('customer.orders.index') }}">My Orders</a>
+                                @endif
+
+                                <form action="{{ route('logout') }}" method="POST" class="account-logout">
+                                    @csrf
+
+                                    <button type="submit">
+                                        Logout
+                                    </button>
+                                </form>
+                            </div>
+                        </details>
                     @else
-                        My Account
-                    @endcan
-                </span>
+                        <div class="guest-account-links">
+                            <a href="{{ route('login') }}" class="signin-link">
+                                Sign in
+                            </a>
 
-                <span class="account=chevron" aria-hidden="true"></span>
-                </summary>
-
-                <div class="account-pannel">
-                    <div class="account-pannel-heading">
-                        <span>Signed is as</span>
-                        <strong>{{ auth()->user()->name }}</strong>
-                    </div>
-                  
-                    @can('access-staff')
-                        <a href="{{ route('staff.dashboard') }}">Staff Dashboard</a>
-                        @endcan
-                    @can('access-admin')
-                        <a href="{{ route('admin.dashboard')}}">
-                            Admin Dashboard
-                        </a>
-                        @endcan
-
-                        <a href="{{ route('profile.edit') }}" >
-                            My Profile
-                        </a>
-
-                        <form action="{{ route('logout') }}" method="POST" class="account-logout"> 
-                            @csrf
-                        <button type="submit">Logout</button>
-                    </form>
+                            <a href="{{ route('register') }}" class="register-link">
+                                Register
+                            </a>
+                        </div>
+                    @endauth
                 </div>
-            </details>
-        @else
-            <div class="guest-account-links">
-                <a href="{{ route('login') }}" class="signin-link">Sign in</a>
+            </div>
 
-                <a href="{{ route('register') }}" class="register-link">Register</a>
-                </div>
-            @endauth
+            <nav class="shop-category-nav" aria-label="main navigation">
+                <a
+                    href="{{ route('home') }}"
+                    class="{{ $isHome ? 'active' : '' }}"
+                    @if ($isHome) aria-current="page" @endif
+                >
+                    Home
+                </a>
+
+                @foreach (($categories ?? []) as $key => $label)
+                    <a
+                        href="{{ route('category', $key) }}"
+                        class="{{ ($selectedCategory ?? null) === $key ? 'active' : '' }}"
+                        @if (($selectedCategory ?? null) === $key) aria-current="page" @endif
+                    >
+                        {{ $label }}
+                    </a>
+                @endforeach
+            </nav>
         </div>
-    </div>
-
-    <nav class="shop-category-nav" aria-label="main navigation">
-        <a href="{{ route('home') }}" class="{{ $isHome ? 'active': '' }}"
-        @if ($isHome) aria-current="page" 
-        @endif>Home</a>
-    
-    @foreach (($categories ?? []) as $key => $label)
-    <a
-        href="{{ route('category', $key) }}"
-        class="{{ ($selectedCategory ?? null) === $key ? 'active' : '' }}"
-        @if (($selectedCategory ?? null) === $key) aria-current="page" @endif
-    >
-        {{ $label }}
-    </a>
-    @endforeach
-    </nav>
-    </div>
     </header>
 
-   <main class="container">
-
-         @if (session('success'))
-        <p role="status" style="padding: 14px; background: #e4edde; border-radius: 7px;">
-            {{ session('success') }}
-        </p>
+    <main class="container">
+        @if (session('success'))
+            <p role="status" style="padding: 14px; background: #e4edde; border-radius: 7px;">
+                {{ session('success') }}
+            </p>
         @endif
 
         @if (isset($product) && $product)
@@ -1136,7 +1154,7 @@
 
             <section class="detail">
                 <div class="image">
-                    @if (is_file(public_path($product->main_image_path)))
+                    @if ($product->main_image_path && is_file(public_path($product->main_image_path)))
                         <img
                             src="{{ asset($product->main_image_path) }}"
                             alt="{{ $product->name }}"
@@ -1162,14 +1180,17 @@
                             <dt>Category</dt>
                             <dd>{{ $categories[$product->category] }}</dd>
                         </div>
+
                         <div>
                             <dt>Size</dt>
                             <dd>{{ $product->size }}</dd>
                         </div>
+
                         <div>
                             <dt>Color</dt>
                             <dd>{{ $product->color }}</dd>
                         </div>
+
                         <div>
                             <dt>Condition</dt>
                             <dd>{{ $product->condition }}</dd>
@@ -1178,163 +1199,247 @@
 
                     <h2>Description</h2>
                     <p>{{ $product->description }}</p>
+                
+                <section class="product-questions" id="order">
+                    <h2>Place an Order</h2>
 
-                    <a href="{{ route('category', $product->category) }}" class="button">
-                        Back to category
-                    </a>
+                    @if (session('success'))
+                        <p class="question-success" role="status">
+                            {{ session('success') }}
+                        </p>
+                        @endif
+
+                    @auth
+                        @if (auth()->user()->role === 'customer')
+                            <form
+                                action="{{ route('products.orders.store',['productId' =>$product->id]) }}"
+                                method="POST"
+                                class="question-form"
+                        >
+                            @csrf
+                            <label for="quantity">Quantity</label>
+                            <input
+                                id="quantity"
+                                name="quantity"
+                                type="number"
+                                main="1"
+                                max="10"
+                                value="1"
+                                required
+                            >
+
+                            <label for="customer_name">Your name</label>
+                            <input
+                                 id="customer_name"
+                                 name="customer_name"
+                                 type="text"
+                                 maxlength="100"
+                                 value="{{ old('customer_name', auth()->user()->nam) }}"
+                                 required
+                            >
+                            <label for="customer_phone">Phone number</label>
+                            <input
+                                id="customer_phone"
+                                name="customer_phone"
+                                type="tel"
+                                maxlength="30"
+                                value="{{ old('customer_phone') }}"
+                                required
+                            >
+                            <label for="delivery_address">Delivery address</label>
+                            <textarea
+                                 id="delivery_address"
+                                 name="delivery_address"
+                                 rows="3"
+                                 maxlength="500"
+                                 required
+                            >{{ old('delivery_address') }}</textarea>
+
+                            <label for="notes">Notes (optional)</label>
+                            <textarea
+                                  id="notes"
+                                  name="notes"
+                                  rows="3"
+                                  maxlength="1000"
+                            >{{ old('notes') }}</textarea>
+
+                            <button type="submit" class="button">
+                                Place Order
+                        </button>
+                    </form>
+                @else
+                    <p class="question-help">
+                        Only customer accounts can place orders.
+                    </p>
+                @endif
+            @else
+                    <p>
+                        <a href="{{ route('login') }}">Log in</a>
+                            to place an order.
+                    </p>
+                @endauth
+                </section>
                 </div>
             </section>
 
             <section class="product-questions" id="questions">
                 <h2>Questions &amp; Answers</h2>
-                
+
                 @if (session('status') || session('success'))
-        <p class="question-success" role="status">
-            {{ session('status')?? session('success') }}
-        </p>
-    @endif
-
-     @auth
-        @if (auth()->user()->role === 'customer')
-            <form
-                action="{{ route('products.questions.store', [
-                    'product' => $product->id
-                ]) }}"
-                method="POST"
-                class="question-form"
-            >
-                @csrf
-                 <label for="question">Ask about this product</label>
-
-                <p class="question-help" id="question-help">
-                    Your question will be public. Do not include your
-                    email address, phone number, or delivery address.
-                </p>
-
-                 <textarea
-                    id="question"
-                    name="question"
-                    rows="4"
-                    maxlength="1000"
-                    aria-describedby="question-help"
-                    required
-                >{{ old('question') }}</textarea>
-
-                @error('question')
-                    <p class="question-error">{{ $message }}</p>
-                @enderror
-
-                <button type="submit" class="button">
-                    Submit Question
-                </button>
-            </form>
-        @else
-                <a href="{{ route('admin.questions.index') }}">
-                </a>
-        @endif
-    @else
-        <p>
-            <a href="{{ route('login') }}">Log in</a>
-            to ask a question about this product.
-        </p>
-
-        @endauth
-
-    <div class="question-list">
-        @forelse ($questions as $question)
-            <article class="question-item">
-                <p class="question-meta">
-                    {{ $question->customer_name }}
-                    ·
-                    {{ \Illuminate\Support\Carbon::parse(
-                        $question->created_at
-                    )->format('d M Y') }}
-                </p>
-
-                <p class="question-text">{{ $question->question }}</p>
-
-                @if ($question->answer !== null)
-                    <div class="shop-answer">
-                        <p class="answer-label">
-                            Reply from StyleEra Thrift
-                        </p>
-
-                        <p class="question-text">{{ $question->answer }}</p>
-                    </div>
-                @else
-                    <p class="question-help">Waiting for a reply.</p>
+                    <p class="question-success" role="status">
+                        {{ session('status') ?? session('success') }}
+                    </p>
                 @endif
 
-                @can('access-admin')
-                    <form action="{{ route('admin.questions.update', ['id' => $question->id]) }}"method="POST" class="question-form admin-answer-form">
-    
+                @auth
+                    @if (auth()->user()->role === 'customer')
+                        <form
+                            action="{{ route('products.questions.store', ['product' => $product->id]) }}"
+                            method="POST"
+                            class="question-form"
+                        >
+                            @csrf
 
-                @csrf
-                @method('PUt')
-                <label for="answer-{{ $question->id }}">{{ $question->answer === null? 'Write a public shop reply': 
-                'Edit your public shop reply' }}
-            </label>
-            
-            <textarea id="answer-{{ $question->id }}" name="answer" row="4" maxlength="2000"
-                required> {{ (string) old('question_id')===(string) $question->id? old('answer',$question->answer):$question->answer }}</textarea>
+                            <label for="question">
+                                Ask about this product
+                            </label>
 
-            <input type="hidden" name="question_id" value="{{ $question->id }}"
-        >
+                            <p class="question-help" id="question-help">
+                                Your question will be public. Do not include your
+                                email address, phone number, or delivery address.
+                            </p>
 
-        @if ((string) old('question_id') === (string) $question->id)
-            @error('answer')
-                <p class="question-error">{{ $message }}</p>
-            @enderror
-        @endif
+                            <textarea
+                                id="question"
+                                name="question"
+                                rows="4"
+                                maxlength="1000"
+                                aria-describedby="question-help"
+                                required
+                            >{{ old('question') }}</textarea>
 
-        <button type="submit" class="button"> {{ $question->answer === null? 'Save Answer': 'Update Answer' }}</button>
-    </form>
-@endcan
-        
+                            @error('question')
+                                <p class="question-error">{{ $message }}</p>
+                            @enderror
 
-        @empty
-            <p>No questions yet.</p>
-        @endforelse
-    </div>
+                            <button type="submit" class="button">
+                                Submit Question
+                            </button>
+                        </form>
+                    @endif
+                @else
+                    <p>
+                        <a href="{{ route('login') }}">Log in</a>
+                        to ask a question about this product.
+                    </p>
+                @endauth
 
-    @if ($questions->hasPages())
-        <nav class="question-pagination" aria-label="Questions pagination">
-            @if ($questions->previousPageUrl())
-                <a href="{{ $questions->previousPageUrl() }}#questions">
-                    Previous
-                </a>
-            @endif
+                <div class="question-list">
+                    @forelse ($questions as $question)
+                        <article class="question-item">
+                            <p class="question-meta">
+                                {{ $question->customer_name }}
+                                ·
+                                {{ \Illuminate\Support\Carbon::parse($question->created_at)->format('d M Y') }}
+                            </p>
 
-            <span>
-                Page {{ $questions->currentPage() }}
-                of {{ $questions->lastPage() }}
-            </span>
+                            <p class="question-text">{{ $question->question }}</p>
 
-            @if ($questions->nextPageUrl())
-                <a href="{{ $questions->nextPageUrl() }}#questions">
-                    Next
-                </a>
-            @endif
-        </nav>
-    @endif
-    </section>
-                
+                            @if ($question->answer !== null)
+                                <div class="shop-answer">
+                                    <p class="answer-label">
+                                        Reply from StyleEra Thrift
+                                    </p>
+
+                                    <p class="question-text">{{ $question->answer }}</p>
+                                </div>
+                            @else
+                                <p class="question-help">Waiting for a reply.</p>
+                            @endif
+
+                            @can('access-admin')
+                                <form
+                                    action="{{ route('admin.questions.update', ['id' => $question->id]) }}"
+                                    method="POST"
+                                    class="question-form admin-answer-form"
+                                >
+                                    @csrf
+                                    @method('PUT')
+
+                                    <label for="answer-{{ $question->id }}">
+                                        {{ $question->answer === null ? 'Write a public shop reply' : 'Edit your public shop reply' }}
+                                    </label>
+
+                                    <textarea
+                                        id="answer-{{ $question->id }}"
+                                        name="answer"
+                                        rows="4"
+                                        maxlength="2000"
+                                        required
+                                    >{{ (string) old('question_id') === (string) $question->id ? old('answer', $question->answer) : $question->answer }}</textarea>
+
+                                    <input
+                                        type="hidden"
+                                        name="question_id"
+                                        value="{{ $question->id }}"
+                                    >
+
+                                    @if ((string) old('question_id') === (string) $question->id)
+                                        @error('answer')
+                                            <p class="question-error">{{ $message }}</p>
+                                        @enderror
+                                    @endif
+
+                                    <button type="submit" class="button">
+                                        {{ $question->answer === null ? 'Save Answer' : 'Update Answer' }}
+                                    </button>
+                                </form>
+                            @endcan
+                        </article>
+                    @empty
+                        <p>No questions yet.</p>
+                    @endforelse
+                </div>
+
+                @if ($questions->hasPages())
+                    <nav class="question-pagination" aria-label="Questions pagination">
+                        @if ($questions->previousPageUrl())
+                            <a href="{{ $questions->previousPageUrl() }}#questions">
+                                Previous
+                            </a>
+                        @endif
+
+                        <span>
+                            Page {{ $questions->currentPage() }}
+                            of {{ $questions->lastPage() }}
+                        </span>
+
+                        @if ($questions->nextPageUrl())
+                            <a href="{{ $questions->nextPageUrl() }}#questions">
+                                Next
+                            </a>
+                        @endif
+                    </nav>
+                @endif
+            </section>
         @else
             @if ($isHome)
                 <section class="banner {{ is_file(public_path('images/banner.jpg')) ? '' : 'no-image' }}">
                     <div class="banner-text">
-                    <h1>Give clothes <strong>a second life</strong></h1>
-                    <p>Pre-loved and new pieces from sellers in Cambodia. Trendy styles, friendly prices, good for the planet.</p>
-                    <div class="banner-buttons">
-                        <a href="#new" class="button">Shop new arrivals</a>
-                        <a href="#all" class="button outline">Browse all clothing</a>
-                    </div>
-                    </div>
-                    @if (is_file(public_path('images/banner.jpg')))
-                    <div class="banner-image">
-                        <img src="{{ asset('images/banner.jpg') }}" alt="Clothing from StyleEra Thrift">
+                        <h1>Give clothes <strong>a second life</strong></h1>
+                        <p>Pre-loved and new pieces from sellers in Cambodia. Trendy styles, friendly prices, good for the planet.</p>
+
+                        <div class="banner-buttons">
+                            <a href="#new" class="button">Shop new arrivals</a>
+                            <a href="#all" class="button outline">Browse all clothing</a>
                         </div>
-                        @endif
+                    </div>
+
+                    @if (is_file(public_path('images/banner.jpg')))
+                        <div class="banner-image">
+                            <img src="{{ asset('images/banner.jpg') }}" alt="Clothing from StyleEra Thrift">
+                        </div>
+                    @endif
                 </section>
 
                 <section class="features">
@@ -1349,9 +1454,11 @@
                         <h2>Shop by category</h2>
                         <a href="#all">View all</a>
                     </div>
+
                     <div class="circles">
-                         @foreach (($categories ?? []) as $key => $label)
-                             @php($first = ($products ?? collect())->firstWhere('category', $key))
+                        @foreach (($categories ?? []) as $key => $label)
+                            @php($first = ($products ?? collect())->firstWhere('category', $key))
+
                             <a href="{{ route('category', $key) }}" class="circle-item">
                                 <span class="circle">
                                     @if ($first && $first->main_image_path && is_file(public_path($first->main_image_path)))
@@ -1360,6 +1467,7 @@
                                         {{ mb_substr($label, 0, 1) }}
                                     @endif
                                 </span>
+
                                 <span class="name">{{ $label }}</span>
                             </a>
                         @endforeach
@@ -1372,10 +1480,12 @@
                             <h2>New arrivals</h2>
                             <small>Fresh styles. Just in.</small>
                         </div>
+
                         <a href="#all">View all</a>
                     </div>
+
                     <div class="row-scroll">
-                        @foreach ($products->sortByDesc('id')->take(6) as $item)
+                        @foreach (($products ?? collect())->sortByDesc('id')->take(6) as $item)
                             <div class="row-item">
                                 @include('partials.product_card', ['item' => $item])
                             </div>
@@ -1389,11 +1499,13 @@
                         <h3>Affordable style</h3>
                         <a href="#all" class="button">Shop now</a>
                     </div>
+
                     <div class="promo warm">
                         <small>Just listed</small>
                         <h3>New arrivals</h3>
                         <a href="#new" class="button">Shop now</a>
                     </div>
+
                     <div class="promo">
                         <small>Got clothes you no longer wear?</small>
                         <h3>Sell them here</h3>
@@ -1402,32 +1514,38 @@
                 </section>
             @else
                 <nav class="categories" aria-label="Clothing categories">
-                    <a href="{{ route('home') }}"
-                       class="category {{ $selectedCategory === null ? 'active' : '' }}">
+                    <a
+                        href="{{ route('home') }}"
+                        class="category {{ ($selectedCategory ?? null) === null ? 'active' : '' }}"
+                    >
                         All
                     </a>
 
-                    @foreach ($categories as $key => $label)
-                        <a href="{{ route('category', $key) }}"
-                           class="category {{ $selectedCategory === $key ? 'active' : '' }}">
+                    @foreach (($categories ?? []) as $key => $label)
+                        <a
+                            href="{{ route('category', $key) }}"
+                            class="category {{ ($selectedCategory ?? null) === $key ? 'active' : '' }}"
+                        >
                             {{ $label }}
                         </a>
                     @endforeach
                 </nav>
             @endif
-             <div class="heading" id="all">
+
+            <div class="heading" id="all">
                 <h2>
                     @if (!empty($search))
                         Results for "{{ $search }}"
                     @else
-                        {{ $selectedCategory ? $categories[$selectedCategory] : 'All Clothing' }}
+                        {{ ($selectedCategory ?? null) ? ($categories ?? [])[$selectedCategory] : 'All Clothing' }}
                     @endif
                 </h2>
-                <p>{{ $products->count() }} products</p>
+
+                <p>{{ ($products ?? collect())->count() }} products</p>
             </div>
 
             <section class="grid" aria-label="Product listings">
-                @forelse ($products as $item)
+                @forelse (($products ?? collect()) as $item)
                     @include('partials.product_card', ['item' => $item])
                 @empty
                     <p>{{ !empty($search) ? 'No products match your search.' : 'No products in this category yet.' }}</p>
@@ -1448,4 +1566,6 @@
         StyleEra Thrift
     </footer>
 </body>
+</html>
+
 </html>

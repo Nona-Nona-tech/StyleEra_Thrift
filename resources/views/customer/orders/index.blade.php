@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders | Styleera Thrift</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f6f0;
+            color: #293426;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 18px;
+        }
+
+        .back-link {
+            color: #405c36;
+        }
+
+        .order-card {
+            margin: 20px 0;
+            padding: 22px;
+            border: 1px solid #dce3d6;
+            border-radius: 12px;
+            background: white;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        h2 {
+            margin: 0;
+        }
+
+        .meta {
+            margin-top: 5px;
+            color: #667060;
+            font-size: 14px;
+        }
+
+        .status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: #edf0e9;
+            font-size: 14px;
+        }
+
+        .status-pending {
+            background: #fff0c2;
+            color: #795700;
+        }
+
+        .status-confirmed {
+            background: #dff0dc;
+            color: #285b22;
+        }
+
+        .items {
+            margin-top: 18px;
+            border-top: 1px solid #e3e9df;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 16px 0;
+        }
+
+        .item-image {
+            width: 75px;
+            height: 85px;
+            flex-shrink: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #e7ebe2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .address {
+            overflow-wrap: anywhere;
+            white-space: pre-line;
+        }
+
+        .pagination {
+            margin: 24px 0;
+        }
+
+        @media (max-width: 600px) {
+            .order-header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <a href="{{ url('/') }}" class="back-link">
+            &larr; Back to shop
+        </a>
+
+        <h1>My Orders</h1>
+        <p>View your orders and their current status.</p>
+
+        @forelse ($orders as $order)
+            <article class="order-card">
+                <header class="order-header">
+                    <div>
+                        <h2>Order #{{ $order->id }}</h2>
+
+                        <p class="meta">
+                            Placed on
+                            {{ \Carbon\Carbon::parse($order->created_at)->format('d M Y') }}
+                        </p>
+                    </div>
+
+                    <span class="status status-{{ $order->status }}">
+                        {{ ucfirst($order->status) }}
+                    </span>
+                </header>
+
+                <p>
+                    <strong>Total:</strong>
+                    ${{ number_format($order->total_amount, 2) }}
+                </p>
+
+                <p>
+                    <strong>Recipient:</strong>
+                    {{ $order->customer_name }}
+                </p>
+
+                <p>
+                    <strong>Phone:</strong>
+                    {{ $order->customer_phone }}
+                </p>
+
+                <div>
+                    <strong>Delivery address:</strong>
+                    <div class="address">{{ $order->delivery_address }}</div>
+                </div>
+
+                @if ($order->notes)
+                    <p>
+                        <strong>Notes:</strong>
+                        {{ $order->notes }}
+                    </p>
+                @endif
+
+                <div class="items">
+                    @php
+                        $orderItems = $items->get($order->id, collect());
+                    @endphp
+
+                    @forelse ($orderItems as $item)
+                        <div class="item">
+                            <div class="item-image">
+                                @if ($item->main_image_path && is_file(public_path($item->main_image_path)))
+                                    <img
+                                        src="{{ asset($item->main_image_path) }}"
+                                        alt="{{ $item->product_name }}"
+                                    >
+                                @else
+                                    <span>No photo</span>
+                                @endif
+                            </div>
+
+                            <div>
+                                <strong>{{ $item->product_name }}</strong><br>
+
+                                Quantity: {{ $item->quantity }}<br>
+
+                                Item price:
+                                ${{ number_format($item->price, 2) }}<br>
+
+                                Item total:
+                                ${{ number_format($item->price * $item->quantity, 2) }}
+                            </div>
+                        </div>
+                    @empty
+                        <p>No order items found.</p>
+                    @endforelse
+                </div>
+            </article>
+        @empty
+            <div class="order-card">
+                You have not placed any orders yet.
+            </div>
+        @endforelse
+
+        <div class="pagination">
+            {{ $orders->links() }}
+        </div>
+    </main>
+</body>
+</html>

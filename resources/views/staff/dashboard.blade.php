@@ -188,7 +188,8 @@
                     Review customer orders and confirm pending orders.
                 </p>
 
-                <span class="status">Not built yet</span>
+                <a href="{{ route('staff.orders.index') }}" class="button">Open Customer Orders</a>
+
             </section>
         </div>
     </main>

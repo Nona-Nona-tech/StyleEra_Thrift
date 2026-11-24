@@ -11,6 +11,9 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProductQuestionController;
 use App\Http\Controllers\Admin\ProductQuestionController as AdminProductQuestionController;
 use App\Http\Controllers\Staff\StaffQuestionController;
+use App\Http\Controllers\Staff\StaffOrderController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\CustomerOrderController;
 
 
 $categories = DB::table('categories')
@@ -210,6 +213,17 @@ Route::middleware(['auth', 'can:access-staff'])
             '/questions/{id}',
             [StaffQuestionController::class, 'update']
         )->name('questions.update');
+
+        Route::get(
+            '/orders',
+            [StaffOrderController::class, 'index']
+        )->name('orders.index');
+
+        Route::put(
+            '/orders{id}/confirm',
+            [StaffOrderController::class, 'confirm']
+        )->name('orders.confirm');
+
     });
 
 Route::middleware('auth')->group(function () {
@@ -224,5 +238,15 @@ Route::middleware('auth')->group(function () {
 
        Route::middleware('auth')->post('/products/{product}/questions',[ProductQuestionController::class, 'store']
 )        ->name('products.questions.store');
+
+       Route::post(
+          '/products/{productId}/orders',
+          [OrderController::class, 'store']
+       )->name('products.orders.store');
+
+       Route::get(
+        '/my-orders',
+        [CustomerOrderController::class, 'index']
+       )->name('customer.orders.index');
         
 });

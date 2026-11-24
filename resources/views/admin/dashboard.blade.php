@@ -523,13 +523,23 @@
             <span class="label">Customer Questions</span>
         </a>
 
-
-            <span class="nav-item disabled" aria-disabled="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $icons['bag'] }}"/></svg>
-                <span class="label">Orders</span>
-                <span class="soon">Soon</span>
-            </span>
-        </nav>
+        <a 
+            href="{{ route('staff.orders.index') }}"
+            class="nav-item {{ request()->routeIs('staff.orders.*') ? 'active': ''}}"
+        >
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <path d="{{ $icons['bag'] }}"/>
+            </svg>
+            <span class="label">Customer Orders</span>
+    </a>
 
         <div class="sidebar-bottom">
             <a href="{{ route('home') }}" class="nav-item">
@@ -595,11 +605,11 @@
                     </a>
                 @endforeach
 
-                <div class="card tile off">
+                <a href="{{ route('staff.orders.index') }}"class="card tile">
                     <div class="tile-head">
                         <div>
-                            <h3>Orders</h3>
-                            <p class="desc">Order management is not built yet.</p>
+                            <h3>Customer Orders</h3>
+                            <p class="desc">View customer and confirm pending orders.</p>
                         </div>
                         <div class="icon-circle amber">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $icons['bag'] }}"/></svg>
@@ -607,7 +617,7 @@
                     </div>
                     <div class="tile-foot">
                         <span></span>
-                        <span class="go">Coming soon</span>
+                        <span class="go">Manage &rarr;</span>
                     </div>
                 </div>
             </div>
