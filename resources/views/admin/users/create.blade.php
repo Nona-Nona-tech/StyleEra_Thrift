@@ -25,48 +25,47 @@
             margin: 20px auto;
         }
 
-        a {
-            color: #285943;
-        }
-
-        .back-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
+        .button {
+            display: inline-block;
             margin: 0 0 16px;
-            padding: 9px 18px;
-            border: 1px solid;
-            border-radius: 40px;
-            background:#0096FF ;
-            color: black;
+            padding: 9px 16px;
+            border: 1px solid #365f7d;
+            border-radius: 20px;
+            background: #365f7d;
+            color: #ffffff;
+            font: inherit;
             font-size: 14px;
-            font-weight: 600;
             text-decoration: none;
+            cursor: pointer;
             transition: background 0.15s;
         }
 
-        .back-button:hover {
-            background: #e4edde;
-            text-decoration: none;
+        .button:hover {
+            background: #294b65;
+        }
+
+        .button:focus-visible {
+            outline: 3px solid #4a7fa7;
+            outline-offset: 3px;
         }
 
         h1 {
             margin: 0 0 16px;
+            color: #365f7d;
         }
 
-        
         .notice {
-            background: #e4edde;
+            background: #e8f0f7;
             padding: 14px 16px;
             border-radius: 10px;
             margin-bottom: 20px;
             font-size: 14px;
         }
+
         form {
             background: white;
             padding: 28px;
-            border: 1px solid #dfe5da;
+            border: 1px solid #dce4eb;
             border-radius: 14px;
         }
 
@@ -81,23 +80,16 @@
             width: 100%;
             padding: 12px 14px;
             margin-bottom: 18px;
-            border: 1px solid #cbd6c6;
+            border: 2px solid #cbd6c6;
             border-radius: 30px;
             background: #fbfdfa;
             font: inherit;
             font-size: 15px;
             color: #24352b;
+            transition: border-color 0.15s;
         }
 
-        input:focus {
-            border-color: #285943;
-            background: #ffffff;
-        }
-
-        input:focus-visible {
-            outline: 3px solid #bb792b;
-            outline-offset: 2px;
-        }
+        
 
         .error {
             color: #b3261e;
@@ -106,7 +98,6 @@
             margin-bottom: 16px;
         }
 
-        
         button {
             display: inline-flex;
             align-items: center;
@@ -116,7 +107,7 @@
             padding: 13px 22px;
             border: 0;
             border-radius: 30px;
-            background:  #0096FF;
+            background: #365f7d;
             color: #ffffff;
             font: inherit;
             font-size: 15px;
@@ -124,23 +115,12 @@
             cursor: pointer;
             transition: background 0.15s;
         }
-
-        button:hover {
-            background: #193d2d;
-        }
-
-        button:focus-visible {
-            outline: 3px solid #bb792b;
-            outline-offset: 2px;
-        }
     </style>
 </head>
 
 <body>
     <main class="container">
-        <a href="{{ route('admin.users.index') }}" class="back-button">
-            Back to Users
-        </a>
+        <a href="{{ route('admin.users.index') }}" class="button">Back to Users</a>
 
         <h1>Create Employee</h1>
 

@@ -300,7 +300,7 @@
                             type="email"
                             name="email"
                             value="{{ old('email') }}"
-                            placeholder="example@gmail.com"
+                            
                             autocomplete="email"
                             class="{{ $errors->has('email') ? 'invalid' : '' }}"
                             @if ($errors->has('email'))

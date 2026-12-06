@@ -460,7 +460,7 @@
                             type="password"
                             id="current_password"
                             name="current_password"
-                            placeholder="Current password"
+                          
                             autocomplete="current-password"
                             class="{{ $errors->has('current_password') ? 'invalid' : '' }}"
                             @if ($errors->has('current_password'))
@@ -501,7 +501,7 @@
                             type="password"
                             id="password"
                             name="password"
-                            placeholder="New password"
+                            
                             minlength="8"
                             autocomplete="new-password"
                             class="{{ $errors->has('password') ? 'invalid' : '' }}"
@@ -545,7 +545,7 @@
                             type="password"
                             id="password_confirmation"
                             name="password_confirmation"
-                            placeholder="Confirm new password"
+                           
                             minlength="8"
                             autocomplete="new-password"
                             class="{{ $errors->has('password_confirmation') ? 'invalid' : '' }}"

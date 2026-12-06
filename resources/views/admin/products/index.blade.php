@@ -53,8 +53,6 @@
         outline: 3px solid var(--blue-dark);
         outline-offset: 3px;
     }
-
-    /* Navigation */
     .navigation {
         display: flex;
         align-items: center;
@@ -206,15 +204,11 @@
     tbody tr:hover {
         background: #f5f8fb;
     }
-
-    /* Product name */
     tbody td:nth-child(3) {
         color: var(--blue-dark);
         font-weight: 600;
         overflow-wrap: anywhere;
     }
-
-    /* Price */
     tbody td:nth-child(5) {
         color: var(--blue-dark);
         font-weight: 700;

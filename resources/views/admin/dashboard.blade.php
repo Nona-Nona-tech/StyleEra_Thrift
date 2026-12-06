@@ -506,6 +506,11 @@
                 <span class="label">Products</span>
             </a>
 
+            <a href="{{ route('admin.inventory.index') }}" class="nav-item {{ request()->routeIs('admin.inventory.*')? 'active': '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $icons['box'] }}"/></svg>
+                <span class="label">Inventory</span>
+            </a>
+
             <a href="{{ route('admin.categories.index') }}" class="nav-item {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $icons['grid'] }}"/></svg>
                 <span class="label">Categories</span>
@@ -514,6 +519,11 @@
             <a href="{{ route('admin.users.index') }}" class="nav-item {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $icons['user'] }}"/></svg>
                 <span class="label">Customers</span>
+            </a>
+
+            <a href="{{ route('admin.employees.index') }}" class="nav-item {{ request()->routeIs('admin.employees.*') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $icons['user'] }}"/></svg>
+                <span class="label">Employees</span>
             </a>
 
             <a href="{{ route('admin.questions.index') }}"class="nav-item {{ request()->routeIs('admin.questions.*') ? 'active' : '' }}">
@@ -604,7 +614,22 @@
                         </div>
                     </a>
                 @endforeach
-
+                <a href="{{ route('admin.inventory.index') }}" class="card tile">
+                    <div class="tile-head">
+                        <div>
+                            <h3>Inventory</h3>
+                            <p class="desc">View and update product stock quantities.</p>
+                        </div>
+                        <div class="icon-circle">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $icons['box'] }}"/></svg>
+                        </div>
+                    </div>
+                    <div class="tile-foot">
+                        <span></span>
+                        <span class="go">Manage &rarr;</span>
+                    </div>
+                </a>
+                
                 <a href="{{ route('staff.orders.index') }}"class="card tile">
                     <div class="tile-head">
                         <div>
@@ -619,7 +644,41 @@
                         <span></span>
                         <span class="go">Manage &rarr;</span>
                     </div>
-                </div>
+                </a>
+
+                <a href="{{ route('admin.employees.index') }}" class="card tile">
+                    <div class="tile-head">
+                        <div>
+                            <h3>Employees</h3>
+                            <p class="desc">Create and View Employees List.</p>
+                        </div>
+                        <div class="icon-circle amber">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $icons['user'] }}"/></svg>
+                        </div>
+                    </div>
+                    <div class="tile-foot">
+                        <span></span>
+                        <span class="go">Manage &rarr;</span>
+                    </div>
+                </a>
+
+                <a href="{{ route('admin.questions.index') }}" class="card tile">
+                    <div class="tile-head">
+                        <div>
+                            <h3>Customer Questions</h3>
+                            <p class="desc">View and Update answers questions from Customers.</p>
+                        </div>
+                        <div class="icon-circle amber">
+                             <svg viewBox="0 0 24 24" fill="none"stroke="currentColor"stroke-width="1.8"stroke-linecap="round"stroke-linejoin="round"aria-hidden="true">
+                             <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>                                                                                                                                                                         
+                        </div>
+                    </div>
+                    <div class="tile-foot">
+                        <span></span>
+                        <span class="go">Manage &rarr;</span>
+                    </div>
+                </a>
+
             </div>
         </main>
     </div>

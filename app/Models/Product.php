@@ -17,7 +17,16 @@ class Product extends Model
         'size',
         'color',
         'condition',
+        'stock_quantity',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'price' => 'decimal:2',
+            'stock_quantity' => 'integer',
+        ];
+    }
 
     public function category(): BelongsTo
     {

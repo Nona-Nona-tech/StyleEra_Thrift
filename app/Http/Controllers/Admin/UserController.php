@@ -23,6 +23,18 @@ class UserController extends Controller
             'users' => $users,
         ]);
     }
+    public function employees()
+    {
+        $employees = DB::table('users')
+        ->select('id', 'name', 'email', 'created_at')
+        ->where('role', 'user')
+        ->orderByDesc('id')
+        ->paginate(10);
+
+    return view('admin.users.employees', [
+        'employees' => $employees,
+        ]);
+    }
 
     public function create()
     {
@@ -45,7 +57,7 @@ class UserController extends Controller
         ]);
 
         return redirect()
-            ->route('admin.users.index')
+            ->route('admin.employees.index')
             ->with('success', 'Employee account created successfully.');
     }
 }

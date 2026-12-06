@@ -14,7 +14,7 @@ use App\Http\Controllers\Staff\StaffQuestionController;
 use App\Http\Controllers\Staff\StaffOrderController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\CustomerOrderController;
-
+use App\Http\Controllers\InventoryController;
 
 $categories = DB::table('categories')
     ->orderBy('id')
@@ -85,6 +85,11 @@ Route::get('/products/{id}', function (string $id) use ($categories, $productQue
         ->first();
 
     abort_if($product === null, 404);
+    
+    $sizes=DB::table('product_sizes')
+        ->where('product_id', $product->id)
+        ->orderBy('id')
+        ->get();
 
     $questions = DB::table('product_questions')
         ->join(
@@ -108,6 +113,7 @@ Route::get('/products/{id}', function (string $id) use ($categories, $productQue
         'product' => $product,
         'search' => '',
         'questions' => $questions,
+        'sizes' => $sizes,
     ]);
 })->whereNumber('id')->name('product.show');
 
@@ -194,6 +200,24 @@ Route::middleware(['auth', 'can:access-admin'])
         Route::post('/users', [AdminUserController::class, 'store'])
           ->name('users.store');
 
+        Route::get('/employees',[AdminUserController::class, 'employees'])
+          ->name('employees.index');
+
+        Route::get('/inventory', [InventoryController::class, 'index'])
+          ->name('inventory.index');
+        
+        Route::put('/inventory/{product}', [InventoryController::class, 'update'])
+          ->whereNumber('id')
+          ->name('inventory.update');
+
+        Route::get('/inventory/{product}/sizes',[InventoryController::class,'sizes'])
+          ->whereNumber('product')
+          ->name('inventory.sizes');
+
+        Route::put('inventory/{product}/sizes',[InventoryController::class,'updateSizes'])
+          ->whereNumber('product')
+          ->name('inventory.sizes.update');
+
         
     });
         
@@ -224,6 +248,20 @@ Route::middleware(['auth', 'can:access-staff'])
             [StaffOrderController::class, 'confirm']
         )->name('orders.confirm');
 
+        Route::get('/inventory', [InventoryController::class, 'index'])
+          ->name('inventory.index');
+        
+        Route::put('/inventory/{product}', [InventoryController::class, 'update'])
+            ->whereNumber('id')
+            ->name('inventory.update');
+
+        Route::get('/inventory/{product}/sizes', [InventoryController::class, 'sizes'])
+          ->whereNumber('product')
+          ->name('inventory.sizes');
+
+        Route::put('/inventory/{product}/sizes', [InventoryController::class, 'updateSizes'])
+          ->whereNumber('product')
+          ->name('inventory.sizes.update');
     });
 
 Route::middleware('auth')->group(function () {

@@ -131,9 +131,6 @@
         font-size: 12px;
         color: #596653;
     }
-
-    /* Homepage sections */
-
     .section {
         margin-top: 40px;
     }
@@ -260,9 +257,6 @@
         padding: 8px 16px;
         color: #596653;
     }
-
-    /* Category filters */
-
     .categories {
         display: flex;
         gap: 10px;
@@ -283,9 +277,6 @@
         border-color: #285943;
         color: white;
     }
-
-    /* Product listings */
-
     .heading {
         display: flex;
         justify-content: space-between;
@@ -453,9 +444,6 @@
         border-top: 1px solid #dce3da;
         color: #596653;
     }
-
-    /* Product questions */
-
     .product-questions {
         margin-top: 32px;
         padding: 24px;
@@ -867,9 +855,6 @@
     .register-link:hover {
         background: #193d2d;
     }
-
-    /* Header category navigation */
-
     .shop-category-nav {
         display: flex;
         align-items: center;
@@ -1016,10 +1001,39 @@
             display: none;
         }
     }
+    .card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+}
+.card-stock {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+.card-stock.in { background: #dcfce7; color: #166534; }
+.card-stock.out { background: #fee2e2; color: #991b1b; }
+.card-cart-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #d4a017;
+    color: #fff;
+    text-decoration: none;
+}
+.card-cart-btn:hover { background: #b8860b; }
 </style>
 </head>
     <body>
-    @php($isHome = !isset($product) && !isset($selectedCategory) && empty($search ?? ''))
+    @php
+    $isHome = !isset($product) && !isset($selectedCategory) && empty($search ?? '');
+    @endphp
 
     <header class="site-header">
         <div class="container">
@@ -1175,26 +1189,21 @@
                         ${{ number_format($product->price, 2) }}
                     </p>
 
+                    @php $stock=(int) ($product->stock_quantity ?? 0); @endphp
+                    @if ($stock===0)
+                        <p style="display: inline-block;padding: 6px 14px; border-radius: 999px; background: #fee2e2; color: #991b1b; font-weight: 700;">Out of stock</p>
+                    @elseif ($stock<=2)
+                        <p style="display: inline-block;padding: 6px 14px; border-radius: 999px; background: #fef3c7; color: #78350f; font-weight: 700;">Low Stock: only {{ $stock }} left</p>
+                    @else
+                        <p style="display: inline-block; padding: 6px 14px; border-radius: 999px; background: #dcfce7; color: #166534; font-weight: 700;">In Stock({{ $stock }} available)</p>
+                    @endif
+
                     <dl class="specs">
-                        <div>
-                            <dt>Category</dt>
-                            <dd>{{ $categories[$product->category] }}</dd>
-                        </div>
+                        <div><dt>Category</dt><dd>{{ $categories[$product->category] }}</dd></div>
+                        <div><dt>Size</dt><dd>{{ $product->size }}</dd></div>
+                        <div><dt>Color</dt><dd>{{ $product->color }}</dd></div>
+                        <div><dt>Condition</dt><dd>{{ $product->condition }}</dd></div>
 
-                        <div>
-                            <dt>Size</dt>
-                            <dd>{{ $product->size }}</dd>
-                        </div>
-
-                        <div>
-                            <dt>Color</dt>
-                            <dd>{{ $product->color }}</dd>
-                        </div>
-
-                        <div>
-                            <dt>Condition</dt>
-                            <dd>{{ $product->condition }}</dd>
-                        </div>
                     </dl>
 
                     <h2>Description</h2>
@@ -1203,71 +1212,68 @@
                 <section class="product-questions" id="order">
                     <h2>Place an Order</h2>
 
-                    @if (session('success'))
-                        <p class="question-success" role="status">
-                            {{ session('success') }}
+                    @if (session('error'))
+                        <p role="alert" style="padding: 14px; background: #fee2e2; border-radius: 7px; color: #991b1b; font-weight: 700;">
+                            {{ session('error') }}
                         </p>
-                        @endif
+                    @endif
+
+                    @if ($errors->any())
+                        <p role="alert" style="padding: 14px; background: #fee2e2; border-radius: 7px; color: #991b1b; font-weight: 700;">
+                            {{ $errors->first() }}
+                        </p>
+                    @endif
 
                     @auth
                         @if (auth()->user()->role === 'customer')
+
+                            @if($stock===0)
+                                <p class="question-help">This products is out of stock.</p>
+                                @else
                             <form
                                 action="{{ route('products.orders.store',['productId' =>$product->id]) }}"
                                 method="POST"
                                 class="question-form"
                         >
                             @csrf
-                            <label for="quantity">Quantity</label>
-                            <input
-                                id="quantity"
-                                name="quantity"
-                                type="number"
-                                main="1"
-                                max="10"
-                                value="1"
-                                required
-                            >
+                            @php
+                            $productSizes=$sizes ?? collect();
+                            @endphp
+
+                            @if ($productSizes->isNotEmpty())
+                                <label for="size">Sizes</label>
+                                <select id="size" name="size" required>
+                                    <option value="">Choose a size</option>
+                                    @foreach ($productSizes as $s)
+                                        <option value="{{ $s->size }}" @disabled($s->stock_quantity<1) @selected(old('size')=== $s->size)>
+                                            {{ $s->size }} {{ $s->stock_quantity<1 ? '(Out of Stock)' : '' }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                @endif
+                            <label for="quantity">Quantity(max{{min($stock,10)  }})</label>
+                            <input id="quantity" name="quantity" type="number" min="1" max="{{ min($stock,10) }} value="{{ old('quantity', 1) }}" required>
 
                             <label for="customer_name">Your name</label>
-                            <input
-                                 id="customer_name"
-                                 name="customer_name"
-                                 type="text"
-                                 maxlength="100"
-                                 value="{{ old('customer_name', auth()->user()->nam) }}"
-                                 required
-                            >
+                            <input id="customer_name" name="customer_name" type="text" maxlength="100" value="{{ old('customer_name', auth()->user()->name) }}" required>
+
                             <label for="customer_phone">Phone number</label>
-                            <input
-                                id="customer_phone"
-                                name="customer_phone"
-                                type="tel"
-                                maxlength="30"
-                                value="{{ old('customer_phone') }}"
-                                required
-                            >
+                            <input id="customer_phone" name="customer_phone" type="tel" maxlength="30" value="{{ old('customer_phone') }}" required>
+                            
                             <label for="delivery_address">Delivery address</label>
-                            <textarea
-                                 id="delivery_address"
-                                 name="delivery_address"
-                                 rows="3"
-                                 maxlength="500"
-                                 required
-                            >{{ old('delivery_address') }}</textarea>
+                            <textarea id="delivery_address" name="delivery_address" rows="3" maxlength="500" required>{{ old('delivery_address') }}</textarea>
 
                             <label for="notes">Notes (optional)</label>
-                            <textarea
-                                  id="notes"
-                                  name="notes"
-                                  rows="3"
-                                  maxlength="1000"
-                            >{{ old('notes') }}</textarea>
+                            <textarea id="notes" name="notes" rows="3" maxlength="1000">{{ old('notes') }}</textarea>
+                                  
 
                             <button type="submit" class="button">
                                 Place Order
                         </button>
                     </form>
+                    @endif
                 @else
+                 
                     <p class="question-help">
                         Only customer accounts can place orders.
                     </p>
@@ -1457,7 +1463,11 @@
 
                     <div class="circles">
                         @foreach (($categories ?? []) as $key => $label)
-                            @php($first = ($products ?? collect())->firstWhere('category', $key))
+
+                            @php
+                            $first = ($products ?? collect())->firstWhere('category', $key);
+                            @endphp
+
 
                             <a href="{{ route('category', $key) }}" class="circle-item">
                                 <span class="circle">

@@ -309,7 +309,6 @@
                             type="text"
                             name="name"
                             value="{{ old('name') }}"
-                            placeholder="Your name"
                             maxlength="255"
                             autocomplete="name"
                             class="{{ $errors->has('name') ? 'invalid' : '' }}"
@@ -349,7 +348,7 @@
                             type="email"
                             name="email"
                             value="{{ old('email') }}"
-                            placeholder="example@gmail.com"
+                            
                             maxlength="255"
                             autocomplete="email"
                             class="{{ $errors->has('email') ? 'invalid' : '' }}"
@@ -392,7 +391,7 @@
                             id="password"
                             type="password"
                             name="password"
-                            placeholder="Create your password"
+                            
                             minlength="8"
                             autocomplete="new-password"
                             class="{{ $errors->has('password') ? 'invalid' : '' }}"
@@ -475,7 +474,7 @@
                             id="password_confirmation"
                             type="password"
                             name="password_confirmation"
-                            placeholder="Enter your password again"
+                           
                             minlength="8"
                             autocomplete="new-password"
                             class="{{ $errors->has('password_confirmation') ? 'invalid' : '' }}"
