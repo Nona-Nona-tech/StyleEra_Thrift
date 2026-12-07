@@ -193,6 +193,10 @@
                             <div>
                                 <strong>{{ $item->product_name }}</strong><br>
 
+                                @if (!empty($item->size))
+                                    Size: {{ $item->size }}<br>
+                                @endif
+
                                 Quantity: {{ $item->quantity }}<br>
 
                                 Item price:
@@ -214,7 +218,18 @@
         @endforelse
 
         <div class="pagination">
-            {{ $orders->links() }}
+            @if ($orders->hasPages())
+                <div style="display: flex; gap: 12px; align-items: center;">
+                    @if ($orders->previousPageUrl())
+                        <a href="{{ $orders->previousPageUrl() }}">&larr; Previous</a>
+                    @endif
+
+                    <span>Page {{ $orders->currentPage() }} of {{ $orders->lastPage() }}</span>
+                    @if ($orders->nextPageUrl())
+                        <a href="{{ $orders->nextPageUrl() }}">Next &rarr;</a>
+                    @endif
+                </div>
+            @endif
         </div>
     </main>
 </body>

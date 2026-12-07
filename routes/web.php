@@ -228,25 +228,18 @@ Route::middleware(['auth', 'can:access-staff'])
         Route::view('/dashboard', 'staff.dashboard')
             ->name('dashboard');
 
-        Route::get(
-            '/questions',
-            [StaffQuestionController::class, 'index']
-        )->name('questions.index');
+        Route::get('/questions',[StaffQuestionController::class, 'index'])
+            ->name('questions.index');
 
-        Route::put(
-            '/questions/{id}',
-            [StaffQuestionController::class, 'update']
-        )->name('questions.update');
+        Route::put('/questions/{id}',[StaffQuestionController::class, 'update'])
+            ->name('questions.update');
 
-        Route::get(
-            '/orders',
-            [StaffOrderController::class, 'index']
-        )->name('orders.index');
+        Route::get('/orders',[StaffOrderController::class, 'index'])
+            ->name('orders.index');
 
-        Route::put(
-            '/orders{id}/confirm',
-            [StaffOrderController::class, 'confirm']
-        )->name('orders.confirm');
+        Route::put('/orders/{id}/confirm',[StaffOrderController::class, 'confirm'])
+           ->whereNumber('id')
+           ->name('orders.confirm');
 
         Route::get('/inventory', [InventoryController::class, 'index'])
           ->name('inventory.index');

@@ -1189,18 +1189,20 @@
                         ${{ number_format($product->price, 2) }}
                     </p>
 
-                    @php $stock=(int) ($product->stock_quantity ?? 0); @endphp
-                    @if ($stock===0)
-                        <p style="display: inline-block;padding: 6px 14px; border-radius: 999px; background: #fee2e2; color: #991b1b; font-weight: 700;">Out of stock</p>
-                    @elseif ($stock<=2)
-                        <p style="display: inline-block;padding: 6px 14px; border-radius: 999px; background: #fef3c7; color: #78350f; font-weight: 700;">Low Stock: only {{ $stock }} left</p>
+                    @php 
+                    $stock=(int) ($product->stock_quantity ?? 0); 
+                    @endphp
+
+                    @if ($stock > 0)
+                        <p style="display: inline-block; padding: 6px 14px; border-radius: 999px; background: #dcfce7; color: #166534; font-weight: 700;">In Stock</p>
+
                     @else
-                        <p style="display: inline-block; padding: 6px 14px; border-radius: 999px; background: #dcfce7; color: #166534; font-weight: 700;">In Stock({{ $stock }} available)</p>
+                        <p style="display: inline-block;padding: 6px 14px; border-radius: 999px; background: #fee2e2; color: #991b1b; font-weight: 700;">Out of stock</p>
                     @endif
 
                     <dl class="specs">
                         <div><dt>Category</dt><dd>{{ $categories[$product->category] }}</dd></div>
-                        <div><dt>Size</dt><dd>{{ $product->size }}</dd></div>
+                        <div><dt>Size</dt><dd>{{ ($sizes ?? collect())->isNotEmpty() ? $sizes->pluck('size')->implode(', ') : $product->size }}</dd></div>
                         <div><dt>Color</dt><dd>{{ $product->color }}</dd></div>
                         <div><dt>Condition</dt><dd>{{ $product->condition }}</dd></div>
 
@@ -1227,7 +1229,7 @@
                     @auth
                         @if (auth()->user()->role === 'customer')
 
-                            @if($stock===0)
+                            @if($stock < 1)
                                 <p class="question-help">This products is out of stock.</p>
                                 @else
                             <form
@@ -1252,7 +1254,7 @@
                                 </select>
                                 @endif
                             <label for="quantity">Quantity(max{{min($stock,10)  }})</label>
-                            <input id="quantity" name="quantity" type="number" min="1" max="{{ min($stock,10) }} value="{{ old('quantity', 1) }}" required>
+                            <input id="quantity" name="quantity" type="number" min="1" max="{{ min($stock, 10) }}" value="{{ old('quantity', 1) }}" required>
 
                             <label for="customer_name">Your name</label>
                             <input id="customer_name" name="customer_name" type="text" maxlength="100" value="{{ old('customer_name', auth()->user()->name) }}" required>

@@ -36,12 +36,19 @@ class InventoryController extends Controller
             ->paginate(10)
             ->withQueryString();
 
+        $sizesByProduct = DB::table('product_sizes')
+            ->whereIn('product_id', $products->pluck('id'))
+            ->orderBy('id')
+            ->get()
+            ->groupBy('product_id');
+
         $routePrefix = $request->routeIs('admin.*') ? 'admin' : 'staff';
 
         return view('inventory.index', [
             'products' => $products,
             'search' => $search,
             'routePrefix' => $routePrefix,
+            'sizesByProduct' => $sizesByProduct,
         ]);
     }
 

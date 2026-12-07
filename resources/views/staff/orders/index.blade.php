@@ -7,9 +7,7 @@
     <title>Customer Orders | StyleEra Thrift</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -20,21 +18,10 @@
             line-height: 1.6;
         }
 
-        .container {
-            max-width: 1000px;
-            margin: 20px auto;
-        }
+        .container { max-width: 1000px; margin: 20px auto; }
 
-        .navigation {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .navigation form {
-            margin: 0;
-        }
+        .navigation { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .navigation form { margin: 0; }
 
         .button {
             display: inline-block;
@@ -48,20 +35,10 @@
             text-decoration: none;
             cursor: pointer;
         }
+        .button:hover { background: #294b65; }
 
-        .button:hover {
-            background: #294b65;
-        }
-
-        .logout {
-            background: white;
-            border-color: #b42318;
-            color: #b42318;
-        }
-
-        .logout:hover {
-            background: #fef3f2;
-        }
+        .logout { background: white; border-color: #b42318; color: #b42318; }
+        .logout:hover { background: #fef3f2; }
 
         .page-heading {
             margin-top: 24px;
@@ -71,11 +48,7 @@
             border-radius: 14px;
             background: white;
         }
-
-        h1 {
-            margin: 0 0 8px;
-            color: #365f7d;
-        }
+        h1 { margin: 0 0 8px; color: #365f7d; }
 
         .order-success {
             margin-top: 20px;
@@ -93,11 +66,7 @@
             background: white;
         }
 
-        .order-meta {
-            margin: 0 0 10px;
-            color: #596653;
-            font-size: 14px;
-        }
+        .order-meta { margin: 0 0 10px; color: #596653; font-size: 14px; }
 
         .order-status {
             display: inline-block;
@@ -107,32 +76,15 @@
             color: #365f7d;
             font-size: 13px;
         }
+        .order-status.pending { background: #fff7e0; color: #8a5b00; }
+        .order-status.confirmed { background: #e4edde; color: #285943; }
 
-        .order-status.pending {
-            background: #fff7e0;
-            color: #8a5b00;
-        }
+        .confirm-form { margin-top: 16px; }
+        .confirm-form button { border: 0; font: inherit; cursor: pointer; }
 
-        .order-status.confirmed {
-            background: #e4edde;
-            color: #285943;
-        }
+        .order-items { margin-top: 18px; padding-top: 16px; border-top: 1px solid #e3e9ef; }
 
-        .confirm-form {
-            margin-top: 16px;
-        }
-        .order-items {
-           margin-top: 18px;
-           padding-top: 16px;
-           border-top: 1px solid #e3e9ef;
-        }
-
-        .order-item-row {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 12px 0;
-        }
+        .order-item-row { display: flex; align-items: center; gap: 14px; padding: 12px 0; }
 
         .order-item-image {
             flex-shrink: 0;
@@ -147,40 +99,20 @@
             font-size: 12px;
             color: #596653;
         }
-        .order-item-image img {
-             width: 100%;
-             height: 100%;
-             object-fit: cover;
-        }
-
-        @media (max-width: 600px) {
-    .order-item-row {
-        align-items: flex-start;
-    }
-        }
-
-        .confirm-form button {
-            border: 0;
-            font: inherit;
-            cursor: pointer;
-        }
+        .order-item-image img { width: 100%; height: 100%; object-fit: cover; }
 
         .order-pagination {
             margin-top: 24px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
         }
-
-        .order-pagination a {
-            color: #365f7d;
-        }
+        .order-pagination a { color: #365f7d; }
 
         @media (max-width: 600px) {
-            body {
-                padding: 16px;
-            }
-
-            .order-item {
-                padding: 18px;
-            }
+            body { padding: 16px; }
+            .order-item { padding: 18px; }
+            .order-item-row { align-items: flex-start; }
         }
     </style>
 </head>
@@ -188,46 +120,28 @@
 <body>
     <main class="container">
         <nav class="navigation" aria-label="Account navigation">
-            <a href="{{ route('staff.dashboard') }}" class="button">
-                Staff Dashboard
-            </a>
-
-            <a href="{{ route('home') }}" class="button">
-                Browse Store
-            </a>
-
-            <a href="{{ route('profile.edit') }}" class="button">
-                My Profile
-            </a>
+            <a href="{{ route('staff.dashboard') }}" class="button">Staff Dashboard</a>
+            <a href="{{ route('home') }}" class="button">Browse Store</a>
+            <a href="{{ route('profile.edit') }}" class="button">My Profile</a>
 
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
-
-                <button type="submit" class="button logout">
-                    Logout
-                </button>
+                <button type="submit" class="button logout">Logout</button>
             </form>
         </nav>
 
         <section class="page-heading">
             <h1>Customer Orders</h1>
-
-            <p>
-                Review customer orders and confirm pending orders.
-            </p>
+            <p>Review customer orders and confirm pending orders.</p>
         </section>
 
         @if (session('success'))
-            <p class="order-success" role="status">
-                {{ session('success') }}
-            </p>
+            <p class="order-success" role="status">{{ session('success') }}</p>
         @endif
 
         @if ($orders->isEmpty())
             <section class="order-item">
-                <p>
-                    No customer orders yet.
-                </p>
+                <p>No customer orders yet.</p>
             </section>
         @else
             @foreach ($orders as $order)
@@ -237,9 +151,7 @@
                         {{ \Illuminate\Support\Carbon::parse($order->created_at)->format('d M Y') }}
                     </p>
 
-                    <h2>
-                        ${{ number_format($order->total_amount, 2) }}
-                    </h2>
+                    <h2>${{ number_format($order->total_amount, 2) }}</h2>
 
                     <p class="order-meta">
                         Customer: <strong>{{ $order->customer_name }}</strong><br>
@@ -247,34 +159,37 @@
                         Delivery address: {{ $order->delivery_address }}
                     </p>
 
-                <div class="order-items">
-                    @php($orderItems = $items->get($order->id, collect()))
-                    @forelse ($orderItems as $item)
-                        <div class="order-item-row">
-                             <div class="order-item-image">
-                                 @if ($item->main_image_path && is_file(public_path($item->main_image_path)))
-                                    <img
-                                        src="{{ asset($item->main_image_path) }}"
-                                        alt="{{ $item->product_name }}"
-                                    >
-                                @else
-                                    <span>No photo</span>
-                                @endif
-                            </div>
+                    <div class="order-items">
+                        @php
+                            $orderItems = $items->get($order->id, collect());
+                        @endphp
 
-                        <div>
-                            <strong>{{ $item->product_name }}</strong><br>
-                            Quantity: {{ $item->quantity }}<br>
-                            Item price: ${{ number_format($item->price, 2) }}<br>
-                            Item total: ${{ number_format($item->price * $item->quantity, 2) }}
-                        </div>
+                        @forelse ($orderItems as $item)
+                            <div class="order-item-row">
+                                <div class="order-item-image">
+                                    @if ($item->main_image_path && is_file(public_path($item->main_image_path)))
+                                        <img src="{{ asset($item->main_image_path) }}" alt="{{ $item->product_name }}">
+                                    @else
+                                        <span>No photo</span>
+                                    @endif
+                                </div>
+
+                                <div>
+                                    <strong>{{ $item->product_name }}</strong><br>
+
+                                    @if (!empty($item->size))
+                                        Size: {{ $item->size }}<br>
+                                    @endif
+
+                                    Quantity: {{ $item->quantity }}<br>
+                                    Item price: ${{ number_format($item->price, 2) }}<br>
+                                    Item total: ${{ number_format($item->price * $item->quantity, 2) }}
+                                </div>
+                            </div>
+                        @empty
+                            <p class="order-meta">No order items found.</p>
+                        @endforelse
                     </div>
-                @empty
-                    <p class="order-meta">
-                        No order items found.
-                    </p>
-                @endforelse
-            </div>
 
                     <span class="order-status {{ $order->status }}">
                         {{ ucfirst($order->status) }}
@@ -289,9 +204,7 @@
                             @csrf
                             @method('PUT')
 
-                            <button type="submit" class="button">
-                                Confirm Order
-                            </button>
+                            <button type="submit" class="button">Confirm Order</button>
                         </form>
                     @elseif ($order->confirmed_at)
                         <p class="order-meta">
@@ -302,9 +215,19 @@
                 </section>
             @endforeach
 
-            <div class="order-pagination">
-                {{ $orders->links() }}
-            </div>
+            @if ($orders->hasPages())
+                <div class="order-pagination">
+                    @if ($orders->previousPageUrl())
+                        <a href="{{ $orders->previousPageUrl() }}">&larr; Previous</a>
+                    @endif
+
+                    <span>Page {{ $orders->currentPage() }} of {{ $orders->lastPage() }}</span>
+
+                    @if ($orders->nextPageUrl())
+                        <a href="{{ $orders->nextPageUrl() }}">Next &rarr;</a>
+                    @endif
+                </div>
+            @endif
         @endif
     </main>
 </body>
