@@ -1099,6 +1099,7 @@
                                 </a>
 
                                 @if(auth()->user()->role ==='customer')
+                                    <a href="{{ route('cart.index') }}">My Cart</a>
                                     <a href="{{ route('customer.orders.index') }}">My Orders</a>
                                 @endif
 
@@ -1270,6 +1271,10 @@
                             <button type="submit" class="button">
                                 Place Order
                         </button>
+
+                        <button type="submit"
+                                class="button outline" formaction="{{ route('cart.store', ['productId' => $product->id]) }}"
+                                formnovalidate> Add to Cart</button>
                     </form>
                     @endif
                 @else

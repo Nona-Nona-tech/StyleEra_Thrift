@@ -15,6 +15,7 @@ use App\Http\Controllers\Staff\StaffOrderController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\CustomerOrderController;
 use App\Http\Controllers\InventoryController;
+use App\Http\Controllers\CartController;
 
 $categories = DB::table('categories')
     ->orderBy('id')
@@ -274,14 +275,26 @@ Route::middleware('auth')->group(function () {
        Route::middleware('auth')->post('/products/{product}/questions',[ProductQuestionController::class, 'store']
 )        ->name('products.questions.store');
 
-       Route::post(
-          '/products/{productId}/orders',
-          [OrderController::class, 'store']
-       )->name('products.orders.store');
+       Route::post('/products/{productId}/orders',[OrderController::class, 'store'])
+        ->name('products.orders.store');
 
-       Route::get(
-        '/my-orders',
-        [CustomerOrderController::class, 'index']
-       )->name('customer.orders.index');
+       Route::get('/my-orders',[CustomerOrderController::class, 'index'])
+        ->name('customer.orders.index');
+
+        Route::get('/cart', [CartController::class, 'index'])
+        ->name('cart.index');
+
+        Route::post('/products/{productId}/cart', [CartController::class, 'store'])
+        ->whereNumber('productId')
+        ->name('cart.store');
+
+        Route::put('/cart/{id}', [CartController::class, 'update'])
+        ->whereNumber('id')
+        ->name('cart.update');
+
+        Route::delete('/cart/{id}', [CartController::class, 'destroy'])
+        ->whereNumber('id')
+        ->name('cart.destroy');
+
         
 });
