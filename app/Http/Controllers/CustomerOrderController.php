@@ -2,27 +2,19 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Support\Facades\DB;
+use App\Models\Order;
+use App\Models\OrderItem;
 
 class CustomerOrderController extends Controller
 {
     public function index()
     {
-        $orders = DB::table('orders')
-            ->where('customer_id', auth()->id())
-            ->orderByDesc('id')
+        $orders = Order::where('customer_id', auth()->id())
+            ->latest('id')
             ->paginate(10);
 
-        $orderIds = $orders->pluck('id')->toArray();
-
-        $items = DB::table('order_items')
-            ->join(
-                'products',
-                'order_items.product_id',
-                '=',
-                'products.id'
-            )
-            ->whereIn('order_items.order_id', $orderIds)
+        $items = OrderItem::join('products', 'order_items.product_id', '=', 'products.id')
+            ->whereIn('order_items.order_id', $orders->pluck('id'))
             ->select(
                 'order_items.*',
                 'products.name as product_name',

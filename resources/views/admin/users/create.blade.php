@@ -120,7 +120,7 @@
 
 <body>
     <main class="container">
-        <a href="{{ route('admin.users.index') }}" class="button">Back to Users</a>
+        <a href="{{ route('admin.employees.index') }}" class="button">Back to Employees</a>
 
         <h1>Create Employee</h1>
 
@@ -129,25 +129,25 @@
             The employee will use the normal login page.
         </div>
 
-        <form method="POST" action="{{ route('admin.users.store') }}">
+        <form method="POST" action="{{ route('admin.users.store') }}" autocomplete="off">
             @csrf
 
             <label for="name">Name</label>
-            <input id="name" name="name" type="text" value="{{ old('name') }}" required>
+            <input id="name" name="name" type="text" value="{{ old('name') }}" autocomplete="off" required>
 
             @error('name')
                 <p class="error">{{ $message }}</p>
             @enderror
 
             <label for="email">Email</label>
-            <input id="email" name="email" type="email" value="{{ old('email') }}" required>
+            <input id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="off" required>
 
             @error('email')
                 <p class="error">{{ $message }}</p>
             @enderror
 
             <label for="password">Password</label>
-            <input id="password" name="password" type="password" required>
+            <input id="password" name="password" type="password" autocomplete="new-password" required>
 
             @error('password')
                 <p class="error">{{ $message }}</p>

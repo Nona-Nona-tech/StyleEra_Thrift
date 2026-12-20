@@ -37,4 +37,9 @@ class Product extends Model
     {
         return $this->hasMany(ProductQuestion::class);
     }
+
+    public function sizes(): HasMany
+    {
+        return $this->hasMany(ProductSize::class);
+    }
 }

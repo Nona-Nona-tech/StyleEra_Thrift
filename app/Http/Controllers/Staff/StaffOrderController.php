@@ -3,6 +3,9 @@
 namespace App\Http\Controllers\Staff;
 
 use App\Http\Controllers\Controller;
+use App\Models\Order;
+use App\Models\Product;
+use App\Models\ProductSize;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -23,12 +26,7 @@ class StaffOrderController extends Controller
         $orderIds = $orders->pluck('id')->toArray();
 
         $items = DB::table('order_items')
-            ->join(
-                'products',
-                'order_items.product_id',
-                '=',
-                'products.id'
-            )
+            ->join('products', 'order_items.product_id', '=', 'products.id')
             ->whereIn('order_items.order_id', $orderIds)
             ->select(
                 'order_items.*',
@@ -46,30 +44,43 @@ class StaffOrderController extends Controller
 
     public function confirm(Request $request, string $id)
     {
-        $order = DB::table('orders')
-            ->where('id', $id)
-            ->first();
-
-        abort_if($order === null, 404);
+        $order = Order::findOrFail($id);
 
         if ($order->status !== 'pending') {
-            return back()->with(
-                'success',
-                'This order has already been processed.'
-            );
+            return back()->with('success', 'This order has already been processed.');
         }
 
-        DB::table('orders')
-            ->where('id', $id)
-            ->update([
-                'status' => 'confirmed',
-                'confirmed_at' => now(),
-                'updated_at' => now(),
-            ]);
+        $order->update([
+            'status' => 'confirmed',
+            'confirmed_at' => now(),
+        ]);
 
-        return back()->with(
-            'success',
-            'Order confirmed successfully.'
-        );
+        return back()->with('success', 'Order confirmed successfully.');
+    }
+
+    public function cancel(string $id)
+    {
+        return DB::transaction(function () use ($id) {
+            $order = Order::lockForUpdate()->findOrFail($id);
+
+            if ($order->status !== 'pending') {
+                return back()->with('success', 'Only pending orders can be cancelled.');
+            }
+
+            foreach ($order->items as $item) {
+                Product::where('id', $item->product_id)
+                    ->increment('stock_quantity', $item->quantity);
+
+                if (!empty($item->size)) {
+                    ProductSize::where('product_id', $item->product_id)
+                        ->where('size', $item->size)
+                        ->increment('stock_quantity', $item->quantity);
+                }
+            }
+
+            $order->update(['status' => 'cancelled']);
+
+            return back()->with('success', 'Order cancelled and stock restored.');
+        });
     }
 }

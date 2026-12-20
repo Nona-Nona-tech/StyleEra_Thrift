@@ -218,7 +218,7 @@
 
 
             <section class="card">
-                <h2>Customer Orders</h2>
+                <h2>Manage Orders</h2>
 
 
                 <p>
@@ -226,7 +226,7 @@
                 </p>
 
 
-                <a href="{{ route('staff.orders.index') }}" class="button">Open Customer Orders</a>
+                <a href="{{ route('staff.orders.index') }}" class="button">Open Manage Orders</a>
 
 
             </section>

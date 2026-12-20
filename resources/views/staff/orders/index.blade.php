@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Customer Orders | StyleEra Thrift</title>
+    <title>Manage Orders | StyleEra Thrift</title>
 
     <style>
         * { box-sizing: border-box; }
@@ -66,6 +66,14 @@
             background: white;
         }
 
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .order-header .order-meta { margin: 0 0 10px; }
+
         .order-meta { margin: 0 0 10px; color: #596653; font-size: 14px; }
 
         .order-status {
@@ -78,9 +86,16 @@
         }
         .order-status.pending { background: #fff7e0; color: #8a5b00; }
         .order-status.confirmed { background: #e4edde; color: #285943; }
+        .order-status.cancelled { background: #fee2e2; color: #991b1b; }
 
-        .confirm-form { margin-top: 16px; }
-        .confirm-form button { border: 0; font: inherit; cursor: pointer; }
+        .order-actions { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+        .order-actions form { margin: 0; }
+        .order-actions .button {
+            min-width: 140px;
+            height: 40px;
+            padding: 0 16px;
+            line-height: 1;
+        }
 
         .order-items { margin-top: 18px; padding-top: 16px; border-top: 1px solid #e3e9ef; }
 
@@ -131,7 +146,7 @@
         </nav>
 
         <section class="page-heading">
-            <h1>Customer Orders</h1>
+            <h1>Manage Orders</h1>
             <p>Review customer orders and confirm pending orders.</p>
         </section>
 
@@ -146,10 +161,16 @@
         @else
             @foreach ($orders as $order)
                 <section class="order-item">
-                    <p class="order-meta">
-                        Order #{{ $order->id }} ·
-                        {{ \Illuminate\Support\Carbon::parse($order->created_at)->format('d M Y') }}
-                    </p>
+                    <div class="order-header">
+                        <p class="order-meta">
+                            Order #{{ $order->id }} ·
+                            {{ \Illuminate\Support\Carbon::parse($order->created_at)->format('d M Y') }}
+                        </p>
+
+                        <span class="order-status {{ $order->status }}">
+                            {{ ucfirst($order->status) }}
+                        </span>
+                    </div>
 
                     <h2>${{ number_format($order->total_amount, 2) }}</h2>
 
@@ -191,21 +212,21 @@
                         @endforelse
                     </div>
 
-                    <span class="order-status {{ $order->status }}">
-                        {{ ucfirst($order->status) }}
-                    </span>
-
                     @if ($order->status === 'pending')
-                        <form
-                            method="POST"
-                            action="{{ route('staff.orders.confirm', $order->id) }}"
-                            class="confirm-form"
-                        >
-                            @csrf
-                            @method('PUT')
+                        <div class="order-actions">
+                            <form method="POST" action="{{ route('staff.orders.confirm', $order->id) }}">
+                                @csrf
+                                @method('PUT')
+                                <button type="submit" class="button">Confirm Order</button>
+                            </form>
 
-                            <button type="submit" class="button">Confirm Order</button>
-                        </form>
+                            <form method="POST" action="{{ route('staff.orders.cancel', $order->id) }}"
+                                  onsubmit="return confirm('Cancel this order and restore stock?');">
+                                @csrf
+                                @method('PUT')
+                                <button type="submit" class="button logout">Cancel Order</button>
+                            </form>
+                        </div>
                     @elseif ($order->confirmed_at)
                         <p class="order-meta">
                             Confirmed on

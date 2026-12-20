@@ -650,8 +650,6 @@
         outline-offset: 2px;
     }
 
-    /* Account button and dropdown */
-
     .shop-account {
         flex-shrink: 0;
     }

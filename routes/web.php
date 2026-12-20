@@ -241,6 +241,10 @@ Route::middleware(['auth', 'can:access-staff'])
            ->whereNumber('id')
            ->name('orders.confirm');
 
+        Route::put('/orders/{id}/cancel', [StaffOrderController::class, 'cancel'])
+           ->whereNumber('id')
+           ->name('orders.cancel');
+
         Route::get('/inventory', [InventoryController::class, 'index'])
           ->name('inventory.index');
         

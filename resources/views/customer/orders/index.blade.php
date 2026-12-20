@@ -26,7 +26,22 @@
         }
 
         .back-link {
-            color: #405c36;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            border: 1px solid  #365f7d;
+            border-radius: 20px;
+            background: #365f7d;
+            color:  #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            
+        }
+        .back-link:hover {
+            background: #294b65;
+            color: #ffffff;
         }
 
         .order-card {
@@ -65,11 +80,19 @@
             background: #fff0c2;
             color: #795700;
         }
+        
 
         .status-confirmed {
             background: #dff0dc;
             color: #285b22;
         }
+        
+
+        .status-cancelled {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
 
         .items {
             margin-top: 18px;
@@ -121,9 +144,7 @@
 
 <body>
     <main class="container">
-        <a href="{{ url('/') }}" class="back-link">
-            &larr; Back to shop
-        </a>
+        <a href="{{ url('/') }}" class="back-link">Back to shop</a>
 
         <h1>My Orders</h1>
         <p>View your orders and their current status.</p>
