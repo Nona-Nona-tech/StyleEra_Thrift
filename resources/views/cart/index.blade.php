@@ -17,12 +17,75 @@
         .ok { padding: 14px; background: #e4edde; border-radius: 7px; }
         .err { padding: 14px; background: #fee2e2; color: #991b1b; border-radius: 7px; font-weight: 700; }
         .total { text-align: right; font-size: 20px; font-weight: 700; margin-top: 16px; }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 20px 0 24px;
+        }
+        .cart-header h1 {
+            margin: 0;
+            font-size: 32px;
+            font-weight: 800;
+            color: #24352b;
+        }
+        .cart-nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            color: #24352b;
+            border: 1px solid #dce3da;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 2px 5px rgba(36, 53, 43, 0.04);
+            transition: all 0.2s ease;
+        }
+        .nav-pill:hover {
+            border-color: #285943;
+            color: #285943;
+            background: #fbfcfa;
+            box-shadow: 0 4px 8px rgba(40, 89, 67, 0.08);
+        }
+        .nav-pill svg {
+            width: 14px;
+            height: 14px;
+            transition: transform 0.2s ease;
+        }
+        .nav-pill:first-child:hover svg {
+            transform: translateX(-3px);
+        }
     </style>
 </head>
 <body>
 <div class="container">
     <p><a href="{{ route('home') }}" class="logo">StyleEra Thrift</a></p>
-    <h1>My Cart</h1>
+
+    <div class="cart-header">
+        <h1>My Cart</h1>
+        <div class="cart-nav-buttons">
+            <a href="{{$backUrl}}" class="nav-pill">
+                Back
+            </a>
+            <a href="{{ route('home') }}" class="nav-pill">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m3 10.5 9-7.5 9 7.5M5 9.5V20h14V9.5" />
+                </svg>
+                Continue shopping
+            </a>
+        </div>
+    </div>
 
     @if (session('success'))
         <p class="ok" role="status">{{ session('success') }}</p>
@@ -36,7 +99,6 @@
 
     @if ($items->isEmpty())
         <p>Your cart is empty.</p>
-        <a href="{{ route('home') }}" class="button">Continue shopping</a>
     @else
         <table>
             <thead>

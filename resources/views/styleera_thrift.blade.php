@@ -1213,9 +1213,9 @@
                 <section class="product-questions" id="order">
                     <h2>Place an Order</h2>
 
-                    @if (session('error'))
-                        <p role="alert" style="padding: 14px; background: #fee2e2; border-radius: 7px; color: #991b1b; font-weight: 700;">
-                            {{ session('error') }}
+                    @if (session('order_success'))
+                        <p role="alert" style="padding: 14px; border-radius: 7px; color: #06402B; font-weight: 700;">
+                            {{ session('order_success') }}
                         </p>
                     @endif
 

@@ -119,10 +119,24 @@
         .order-pagination {
             margin-top: 24px;
             display: flex;
-            gap: 12px;
-            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
         }
-        .order-pagination a { color: #365f7d; }
+        .order-pagination a, .order-pagination span { 
+            padding: 8px 12px; 
+            border: 1px solid #dce4eb;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #24352b;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .order-pagination .active{
+            background: #365f7d;
+            color: #ffffff;
+            border-color: #365f7d;
+        }
 
         @media (max-width: 600px) {
             body { padding: 16px; }
@@ -238,14 +252,24 @@
 
             @if ($orders->hasPages())
                 <div class="order-pagination">
-                    @if ($orders->previousPageUrl())
-                        <a href="{{ $orders->previousPageUrl() }}">&larr; Previous</a>
+                    @if ($orders->onFirstPage())
+                         <span>&laquo; Previous</span>
+                    @else
+                        <a href="{{ $orders->previousPageUrl() }}">&laquo; Previous</a>
                     @endif
 
-                    <span>Page {{ $orders->currentPage() }} of {{ $orders->lastPage() }}</span>
+                    @foreach ($orders->getUrlRange(1, $orders->lastPage()) as $page => $url)
+                        @if ($page == $orders->currentPage())
+                            <span class="active">{{ $page }}</span>
+                        @else
+                            <a href="{{ $url }}">{{ $page }}</a>
+                        @endif
+                    @endforeach
 
-                    @if ($orders->nextPageUrl())
-                        <a href="{{ $orders->nextPageUrl() }}">Next &rarr;</a>
+                    @if ($orders->hasMorePages())
+                        <a href="{{ $orders->nextPageUrl() }}">Next &raquo;</a>
+                    @else
+                        <span>Next &raquo;</span>
                     @endif
                 </div>
             @endif

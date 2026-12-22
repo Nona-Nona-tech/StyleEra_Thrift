@@ -17,7 +17,17 @@ class CartController extends Controller
 
         $total = $items->sum(fn ($item) => $item->product->price * $item->quantity);
 
-        return view('cart.index', compact('items', 'total'));
+        $previous = url()->previous();
+        $previousPath = rtrim((string) parse_url($previous, PHP_URL_PATH), '/');
+        $cartPath = rtrim((string) parse_url(route('cart.index'), PHP_URL_PATH), '/');
+
+        if ($previousPath !== $cartPath) {
+            session(['cart_back_url' => $previous]);
+        }
+
+        $backUrl = session('cart_back_url', route('home'));
+
+        return view('cart.index', compact('items', 'total', 'backUrl'));
     }
 
     public function store(Request $request, int $productId)
@@ -62,7 +72,9 @@ class CartController extends Controller
             ]);
         }
 
-        return back()->with('success', 'Item added to your cart.');
+        return redirect()
+        ->to(route('product.show', $productId) . '#order')
+        ->with('order_success', 'Item added to your cart.');
     }
 
     public function update(Request $request, int $id)
@@ -79,16 +91,17 @@ class CartController extends Controller
         $stock = $this->stockFor($product, $item->size);
 
         if ($stock['error'] !== null) {
-            return back()->with('error', $stock['error']);
+            return redirect()->route('cart.index')->with('error', $stock['error']);
         }
 
         if ((int) $validated['quantity'] > $stock['available']) {
-            return back()->with('error', 'Sorry, only ' . $stock['available'] . ' item(s) are available for ' . $stock['label'] . '.');
+            return redirect()->route('cart.index')
+                ->with('error', 'Sorry, only ' . $stock['available'] . ' item(s) are available for ' . $stock['label'] . '.');
         }
 
         $item->update(['quantity' => (int) $validated['quantity']]);
 
-        return back()->with('success', 'Cart updated.');
+        return redirect()->route('cart.index')->with('success', 'Cart updated.');
     }
 
     public function destroy(int $id)
@@ -98,7 +111,7 @@ class CartController extends Controller
             ->firstOrFail()
             ->delete();
 
-        return back()->with('success', 'Item removed from your cart.');
+        return redirect()->route('cart.index')->with('success', 'Item removed from your cart.');
     }
 
     private function stockFor(object $product, ?string $size): array

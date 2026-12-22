@@ -132,6 +132,23 @@
 
         .pagination {
             margin: 24px 0;
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .pagination a, .pagination span {
+            padding: 8px 12px;
+            border: 1px solid #dce4eb;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #24352b;
+            font-size: 14px;
+            text-decoration: none;
+        }
+        .pagination .active {
+            background: #365f7d;
+            color: #ffffff;
+            border-color: #365f7d;
         }
 
         @media (max-width: 600px) {
@@ -238,20 +255,29 @@
             </div>
         @endforelse
 
-        <div class="pagination">
-            @if ($orders->hasPages())
-                <div style="display: flex; gap: 12px; align-items: center;">
-                    @if ($orders->previousPageUrl())
-                        <a href="{{ $orders->previousPageUrl() }}">&larr; Previous</a>
-                    @endif
+        @if ($orders->hasPages())
+            <div class="pagination">
+                @if ($orders->onFirstPage())
+                    <span>&laquo; Previous</span>
+                @else
+                    <a href="{{ $orders->previousPageUrl() }}">&laquo; Previous</a>
+                @endif
 
-                    <span>Page {{ $orders->currentPage() }} of {{ $orders->lastPage() }}</span>
-                    @if ($orders->nextPageUrl())
-                        <a href="{{ $orders->nextPageUrl() }}">Next &rarr;</a>
+                @foreach ($orders->getUrlRange(1, $orders->lastPage()) as $page => $url)
+                    @if ($page == $orders->currentPage())
+                        <span class="active">{{ $page }}</span>
+                    @else
+                        <a href="{{ $url }}">{{ $page }}</a>
                     @endif
-                </div>
-            @endif
-        </div>
+                @endforeach
+
+                @if ($orders->hasMorePages())
+                    <a href="{{ $orders->nextPageUrl() }}">Next &raquo;</a>
+                @else
+                    <span>Next &raquo;</span>
+                @endif
+            </div>
+        @endif
     </main>
 </body>
 </html>

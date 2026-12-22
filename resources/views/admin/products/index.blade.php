@@ -325,48 +325,28 @@
         color: var(--white);
         border-color: var(--danger);
     }
-    .pagination {
+    .product-pagination {
+        margin-top: 24px;
         display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        flex-wrap: wrap;
-        margin-top: 20px;
-        padding: 14px 16px;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        background: var(--white);
-        color: var(--muted);
-        font-size: 14px;
-    }
-
-    .pagination-links {
-        display: flex;
-        gap: 12px;
-        align-items: center;
+        gap: 6px;
         flex-wrap: wrap;
     }
 
-    .pagination-links a {
-        display: inline-block;
-        padding: 6px 12px;
-        border: 1px solid #c8d9e7;
+    .product-pagination a,
+    .product-pagination span {
+        padding: 8px 12px;
+        border: 1px solid #dce4eb;
         border-radius: 8px;
-        background: var(--blue-soft);
-        color: var(--blue-dark);
-        font-weight: 600;
+        background: #ffffff;
+        color: #24352b;
+        font-size: 14px;
         text-decoration: none;
     }
 
-    .pagination-links a:hover {
-        background: var(--blue-dark);
-        border-color: var(--blue-dark);
-        color: var(--white);
-    }
-
-    .disabled {
-        padding: 6px 12px;
-        color: #657484;
+    .product-pagination .active{
+        background: #365f7d;
+        color: #ffffff;
+        border-color: #365f7d;
     }
     @media (max-width: 700px) {
         body {
@@ -393,10 +373,6 @@
         .act {
             min-width: 38px;
             padding: 9px 10px;
-        }
-
-        .pagination {
-            align-items: flex-start;
         }
     }
 </style>
@@ -532,35 +508,27 @@
             </table>
         </div>
 
-        @if ($products->total() > 0)
-            <nav class="pagination" aria-label="Product list pages">
-                <span>
-                    Showing {{ $products->firstItem() }}
-                    to {{ $products->lastItem() }}
-                    of {{ $products->total() }} products
-                </span>
+        @if ($products->hasPages())
+            <div class="product-pagination">
+                @if ($products->onFirstPage())
+                    <span>&laquo; Previous</span>
+                @else
+                     <a href="{{ $products->previousPageUrl() }}">&laquo; Previous</a>
+                @endif
 
-                <div class="pagination-links">
-                    @if ($products->onFirstPage())
-                        <span class="disabled">Previous</span>
+                @foreach ($products->getUrlRange(1, $products->lastPage()) as $page => $url)
+                    @if ($page == $products->currentPage())
+                        <span class="active">{{ $page }}</span>
                     @else
-                        <a href="{{ $products->previousPageUrl() }}" rel="prev">
-                            Previous
-                        </a>
+                        <a href="{{ $url }}">{{ $page }}</a>
                     @endif
+                @endforeach
 
-                    <span>
-                        Page {{ $products->currentPage() }}
-                        of {{ $products->lastPage() }}
-                    </span>
-
-                    @if ($products->hasMorePages())
-                        <a href="{{ $products->nextPageUrl() }}" rel="next">
-                            Next
-                        </a>
-                    @else
-                        <span class="disabled">Next</span>
-                    @endif
+                @if ($products->hasMorePages())
+                    <a href="{{ $products->nextPageUrl() }}">Next &raquo;</a>
+                @else
+                    <span>Next &raquo;</span>
+                @endif
                 </div>
             </nav>
         @endif

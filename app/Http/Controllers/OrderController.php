@@ -117,7 +117,7 @@ class OrderController extends Controller
         }
 
         return redirect()
-            ->route('product.show', $product->id)
-            ->with('success', 'Your order has been placed. Our staff will review it soon.');
+            ->to(route('product.show', $product->id) . '#order')
+            ->with('order_success', 'Your order has been placed. Our staff will review it soon.');
     }
 }
